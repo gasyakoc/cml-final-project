@@ -4,12 +4,14 @@ Every figure plots Monte Carlo means with error bars of two Monte Carlo
 standard errors, against the treated share on a log scale. Colours follow the
 entity, not its rank, and are the same in every figure: the X-learner is blue,
 the DR-learner orange (dashed when given the true outcome models). Sample
-sizes use one blue ramp, light to dark. Every line also carries a marker and a
-direct label, so no comparison relies on colour alone.
+sizes use one blue ramp, light to dark. Every line also carries a marker, and
+lines are labelled directly or by a legend, so no comparison relies on colour
+alone.
 """
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
 from matplotlib.figure import Figure
@@ -32,10 +34,7 @@ LEARNER_STYLES = {
     },
 }
 SAMPLE_SIZE_COLOURS = {500: "#6da7ec", 2000: "#2a78d6", 8000: "#184f95"}
-BASE_STYLES = {
-    "rf": {"label": "fixed forest", "ls": (0, (3, 2))},
-    "rf_cv": {"label": "tuned forest", "ls": "-"},
-}
+BASE_LABELS = {"rf": "Fixed forest", "rf_cv": "Tuned forest"}
 POLICY_STYLES = {
     "dr_loss": {"label": "DR loss", "color": "#1baf7a", "ls": "-", "marker": "o"},
     "r_loss": {"label": "R loss", "color": "#e87ba4", "ls": "-", "marker": "s"},
@@ -59,6 +58,8 @@ TAU_TITLES = {
     "complex": "Complex effect",
 }
 SHARE_LABELS = ["2%", "5%", "10%", "25%", "50%"]
+RATIO_TICKS = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6]
+RMSE_TICKS = [0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2]
 
 
 def apply_style() -> None:
@@ -107,8 +108,8 @@ def _share_axis(ax: plt.Axes) -> None:
     ax.set_xlabel("share of units treated")
 
 
-def _line(ax: plt.Axes, x, y, se, style: dict, label_end: bool) -> None:
-    """One series: line with markers, 2-SE error bars, optional end label.
+def _line(ax: plt.Axes, x, y, se, style: dict) -> None:
+    """One series: line with markers and error bars of two standard errors.
 
     Parameters
     ----------
@@ -118,8 +119,6 @@ def _line(ax: plt.Axes, x, y, se, style: dict, label_end: bool) -> None:
         Positions, means and Monte Carlo standard errors.
     style : dict
         ``label``, ``color``, ``ls`` and ``marker`` for the series.
-    label_end : bool
-        Whether to write the series name just right of its last point.
     """
     ax.errorbar(
         x,
@@ -134,16 +133,24 @@ def _line(ax: plt.Axes, x, y, se, style: dict, label_end: bool) -> None:
         capsize=0,
         label=style["label"],
     )
-    if label_end:
-        ax.annotate(
-            style["label"],
-            xy=(list(x)[-1], list(y)[-1]),
-            xytext=(4, 0),
-            textcoords="offset points",
-            va="center",
-            fontsize=7,
-            color=INK_SECONDARY,
-        )
+
+
+def _log_y(ax: plt.Axes, ticks: list[float], suffix: str = "") -> None:
+    """Log-scale y axis with plain-number tick labels at the given values.
+
+    Parameters
+    ----------
+    ax : Axes
+        Axis to format.
+    ticks : list of float
+        Tick positions.
+    suffix : str, default ""
+        Appended to every tick label (e.g. a multiplication sign).
+    """
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(mticker.FixedLocator(ticks))
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:g}{suffix}"))
+    ax.yaxis.set_minor_locator(mticker.NullLocator())
 
 
 def paired_log_ratio(
@@ -177,46 +184,45 @@ def paired_log_ratio(
     return out
 
 
-def crossover_figure(results: pd.DataFrame) -> Figure:
+def crossover_figure(results: pd.DataFrame, base: str = "rf_cv") -> Figure:
     """RMSE of the DR-learner relative to the X-learner, by treated share.
 
     Parameters
     ----------
     results : DataFrame
         Raw results of the ``crossover`` study.
+    base : str, default "rf_cv"
+        Base learner to show.
 
     Returns
     -------
     Figure
-        One panel per CATE shape; one line per sample size and base learner.
-        Below the reference line at 1 the DR-learner is more accurate.
+        One panel per CATE shape; one line per sample size. Below the
+        reference line at 1 the DR-learner is more accurate.
     """
-    ratios = paired_log_ratio(results)
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.4), sharey=True)
+    ratios = paired_log_ratio(results).query("base == @base")
+    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.3), sharey=True)
     for ax, tau in zip(axes, TAU_TITLES, strict=True):
         ax.axhline(1.0, color=INK_SECONDARY, lw=0.8)
         for n, colour in SAMPLE_SIZE_COLOURS.items():
-            for base, base_style in BASE_STYLES.items():
-                cell = ratios.query("tau == @tau and n == @n and base == @base")
-                cell = cell.sort_values("propensity")
-                ax.errorbar(
-                    cell["propensity"],
-                    cell["ratio"],
-                    yerr=[cell["ratio"] - cell["low"], cell["high"] - cell["ratio"]],
-                    color=colour,
-                    ls=base_style["ls"],
-                    marker="o",
-                    markeredgecolor="white",
-                    markeredgewidth=0.8,
-                    elinewidth=0.8,
-                    label=f"n = {n:,}, {base_style['label']}",
-                )
+            cell = ratios.query("tau == @tau and n == @n").sort_values("propensity")
+            ax.errorbar(
+                cell["propensity"],
+                cell["ratio"],
+                yerr=[cell["ratio"] - cell["low"], cell["high"] - cell["ratio"]],
+                color=colour,
+                marker="o",
+                markeredgecolor="white",
+                markeredgewidth=0.8,
+                elinewidth=0.8,
+                label=f"n = {n:,}",
+            )
         _share_axis(ax)
-        ax.set_yscale("log")
         ax.set_title(TAU_TITLES[tau], loc="left")
+    _log_y(axes[0], RATIO_TICKS, suffix="×")
     axes[0].set_ylabel("RMSE ratio, DR / X")
     axes[0].annotate(
-        "DR better",
+        "DR better below",
         xy=(0.02, 1.0),
         xytext=(0, -9),
         textcoords="offset points",
@@ -224,7 +230,7 @@ def crossover_figure(results: pd.DataFrame) -> Figure:
         color=INK_SECONDARY,
     )
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.16))
+    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1))
     fig.tight_layout()
     return fig
 
@@ -252,7 +258,7 @@ def mechanism_figure(
         perfect.
     """
     fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.4), sharey=True)
-    for ax, (base, base_style) in zip(axes, BASE_STYLES.items(), strict=True):
+    for ax, (base, base_label) in zip(axes, BASE_LABELS.items(), strict=True):
         for learner, style in LEARNER_STYLES.items():
             cell = summary.query(
                 "n == @n and tau == @tau and base == @base and learner == @learner"
@@ -263,11 +269,10 @@ def mechanism_figure(
                 cell["mean_rmse"],
                 cell["mc_se"],
                 style,
-                label_end=False,
             )
         _share_axis(ax)
-        ax.set_yscale("log")
-        ax.set_title(f"{base_style['label'].capitalize()}", loc="left")
+        ax.set_title(base_label, loc="left")
+    _log_y(axes[0], RMSE_TICKS)
     axes[0].set_ylabel("RMSE of the CATE estimate")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1))
@@ -301,7 +306,6 @@ def selection_figure(selection_summary: pd.DataFrame) -> Figure:
                 cell["mean_regret"],
                 cell["regret_se"],
                 style,
-                label_end=False,
             )
         _share_axis(ax)
         ax.set_title(TAU_TITLES[tau], loc="left")
