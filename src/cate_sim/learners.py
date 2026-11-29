@@ -12,7 +12,7 @@ Two families are implemented:
 
 - *Combine outcome models* (Künzel et al. 2019): the S-, T- and X-learners
   model the outcome and then arrange the fitted models into an effect estimate.
-- *Regress a pseudo-outcome* (Kennedy 2023): the DR-learner builds, for every
+- *Regress a pseudo-outcome* (Kennedy 2020): the DR-learner builds, for every
   unit, a noisy but unbiased stand-in for its treatment effect and regresses it
   on X. ``OracleDRLearner`` does the same with the true outcome models and is
   an infeasible benchmark, not an estimator.
@@ -216,7 +216,7 @@ def dr_pseudo_outcome(
     mu1_hat: np.ndarray,
     propensity: float,
 ) -> np.ndarray:
-    """Doubly robust pseudo-outcome (Kennedy 2023, Algorithm 1, step 2).
+    """Doubly robust pseudo-outcome (Kennedy 2020, Algorithm 1, step 2).
 
         phi = (W - e) / (e (1 - e)) * (Y - mu_W(X)) + mu1(X) - mu0(X)
 
@@ -246,7 +246,7 @@ def dr_pseudo_outcome(
 
 
 class DRLearner:
-    """DR-learner (Kennedy 2023, Algorithm 1) with a known propensity score.
+    """DR-learner (Kennedy 2020, Algorithm 1) with a known propensity score.
 
     In a randomized experiment the propensity score is known, so step 1 of the
     algorithm fits only the two outcome models. The sample is split into
@@ -368,7 +368,7 @@ class OracleDRLearner(DRLearner):
 
     Identical to ``DRLearner`` - same folds, same second-stage regressions,
     same averaging - except that each fold's pseudo-outcome is built from the
-    true mu0 and mu1 = mu0 + tau instead of fitted ones. Kennedy (2023,
+    true mu0 and mu1 = mu0 + tau instead of fitted ones. Kennedy (2020,
     Section 4.4) uses the same benchmark. The gap between ``DRLearner`` and
     this oracle is therefore exactly the price of estimating the outcome
     models; the oracle's own error is what remains when they are perfect, i.e.

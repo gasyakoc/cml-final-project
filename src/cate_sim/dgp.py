@@ -12,7 +12,7 @@ as awkward as ``mu0``.
 Treatment is assigned by *complete* randomization: exactly
 ``round(propensity * n)`` units are treated, chosen uniformly at random. The
 assignment probability is therefore known exactly, which is the setting in
-which the DR-learner's bias term vanishes (Kennedy 2023).
+which the DR-learner's bias term vanishes (Kennedy 2020).
 """
 
 from collections.abc import Callable

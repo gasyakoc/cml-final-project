@@ -3,23 +3,50 @@
 Examples
 --------
     uv run python scripts/run_simulations.py --list
-    uv run python scripts/run_simulations.py --study pilot --n-jobs 8
+    uv run python scripts/run_simulations.py --study crossover
+    uv run python scripts/run_simulations.py --study selection --n-reps 2 \
+        --out check.csv
 
-Raw results are written to ``simulation_output/<study>.csv`` (one row per
-scenario, replication, base learner and learner); a summary table of mean RMSE
-with Monte Carlo standard errors is printed.
+Raw results are written to ``simulation_output/<study>.csv`` unless ``--out``
+is given; a summary table with Monte Carlo standard errors is printed.
+``--n-reps`` overrides the study's replication count, for quick checks only.
 """
 
 import argparse
 import time
 from pathlib import Path
 
-from cate_sim.experiment import run_study
+import pandas as pd
+
+from cate_sim.experiment import run_replication, run_study
 from cate_sim.metrics import summarise
+from cate_sim.selection import choose, run_selection_replication, summarise_selection
 from cate_sim.studies import STUDIES
 
 SEED = 20261211
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "simulation_output"
+
+REPLICATIONS = {"accuracy": run_replication, "selection": run_selection_replication}
+
+
+def summary_table(kind: str, results: pd.DataFrame) -> pd.DataFrame:
+    """Summarise raw results according to the study's kind.
+
+    Parameters
+    ----------
+    kind : str
+        ``"accuracy"`` or ``"selection"``.
+    results : DataFrame
+        Raw results of the study.
+
+    Returns
+    -------
+    DataFrame
+        Mean RMSE per learner, or accuracy and regret per selection policy.
+    """
+    if kind == "selection":
+        return summarise_selection(choose(results))
+    return summarise(results)
 
 
 def parse_args() -> argparse.Namespace:
@@ -28,13 +55,17 @@ def parse_args() -> argparse.Namespace:
     Returns
     -------
     argparse.Namespace
-        ``study``, ``n_jobs`` and ``list``.
+        ``study``, ``n_jobs``, ``n_reps``, ``out`` and ``list``.
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--study", choices=sorted(STUDIES), help="study to run")
     parser.add_argument(
         "--n-jobs", type=int, default=-1, help="worker processes (-1 = all cores)"
     )
+    parser.add_argument(
+        "--n-reps", type=int, default=None, help="override replications (checks only)"
+    )
+    parser.add_argument("--out", type=Path, default=None, help="output CSV path")
     parser.add_argument(
         "--list", action="store_true", help="list the available studies and exit"
     )
@@ -53,17 +84,25 @@ def main() -> None:
         return
 
     study = STUDIES[args.study]
+    n_reps = args.n_reps or study.n_reps
+    path = args.out or OUTPUT_DIR / f"{study.name}.csv"
+
     start = time.perf_counter()
     results = run_study(
-        study.scenarios, study.bases, study.n_reps, seed=SEED, n_jobs=args.n_jobs
+        study.scenarios,
+        study.bases,
+        n_reps,
+        seed=SEED,
+        n_jobs=args.n_jobs,
+        replication=REPLICATIONS[study.kind],
     )
     elapsed = time.perf_counter() - start
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
-    path = OUTPUT_DIR / f"{study.name}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
     results.to_csv(path, index=False)
 
-    print(summarise(results).to_string(index=False, float_format="{:.3f}".format))
+    table = summary_table(study.kind, results)
+    print(table.to_string(index=False, float_format="{:.3f}".format))
     print(f"\n{len(results)} rows written to {path} in {elapsed:.0f} s")
 
 

@@ -4,23 +4,34 @@ Every metalearner receives an unfitted scikit-learn regressor as a template and
 clones it for each regression it runs, so the *recipe* (S, T, X, DR) is the only
 thing that differs between estimators that share a base learner.
 
-Two random-forest variants are provided:
+Three base learners are provided:
 
-- ``rf``: fixed hyperparameters, identical to the Session 5 demonstration.
-- ``rf_cv``: ``min_samples_leaf`` chosen by cross-validation *within each
-  regression*, on that regression's own observable target (an outcome, an
-  imputed effect, or a pseudo-outcome). The true CATE is never used, so this is
-  tuning a practitioner could actually do, and it uses training data only.
+- ``rf``: random forest with fixed hyperparameters, identical to the Session 5
+  demonstration.
+- ``rf_cv``: random forest whose ``min_samples_leaf`` is chosen by
+  cross-validation *within each regression*, on that regression's own
+  observable target (an outcome, an imputed effect, or a pseudo-outcome).
+- ``spline``: additive cubic splines with a ridge penalty chosen by efficient
+  leave-one-out cross-validation; smooth, but unable to represent interactions.
+
+Tuning never uses the true CATE and only ever sees training data, so it is
+tuning a practitioner could actually do.
 """
 
 from collections.abc import Callable, Sequence
 
+import numpy as np
 from sklearn.base import RegressorMixin
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.preprocessing import SplineTransformer
 
 N_TREES = 100
 LEAF_GRID = (1, 5, 20, 50)
+SPLINE_KNOTS = 6
+RIDGE_ALPHAS = tuple(np.logspace(-3, 3, 13))
 
 
 def random_forest(
@@ -80,7 +91,39 @@ def tuned_random_forest(
     )
 
 
+def additive_spline(
+    n_knots: int = SPLINE_KNOTS, alphas: Sequence[float] = RIDGE_ALPHAS
+) -> Pipeline:
+    """Additive cubic-spline regression with a cross-validated ridge penalty.
+
+    Each covariate is expanded into a cubic B-spline basis and the expansions
+    are combined linearly, so the fit is a sum of smooth one-dimensional
+    functions. The ridge penalty is chosen by efficient leave-one-out
+    cross-validation on the regression's own target. Kennedy (2020, Section
+    4.4) uses smoothing splines in one dimension; this is a multivariate,
+    additive analogue. It cannot represent interactions, so it is misspecified
+    for ``dgp.mu0`` (which contains x1 * x2) and for ``dgp.tau_complex``.
+
+    Parameters
+    ----------
+    n_knots : int, default 6
+        Number of knots per covariate.
+    alphas : sequence of float, default 13 values from 1e-3 to 1e3
+        Candidate ridge penalties.
+
+    Returns
+    -------
+    Pipeline
+        An unfitted spline-expansion-plus-ridge pipeline.
+    """
+    return make_pipeline(
+        SplineTransformer(n_knots=n_knots, degree=3),
+        RidgeCV(alphas=list(alphas)),
+    )
+
+
 BASE_LEARNERS: dict[str, Callable[[], RegressorMixin]] = {
     "rf": random_forest,
     "rf_cv": tuned_random_forest,
+    "spline": additive_spline,
 }

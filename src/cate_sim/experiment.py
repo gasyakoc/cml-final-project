@@ -14,7 +14,7 @@ Design choices that matter for the comparisons:
 """
 
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -68,7 +68,9 @@ class Scenario:
         )
 
 
-def build_learners(base: str, tau: str) -> dict[str, object]:
+def build_learners(
+    base: str, tau: str, include_oracle: bool = True
+) -> dict[str, object]:
     """Create one unfitted instance of every estimator on a given base learner.
 
     Parameters
@@ -77,6 +79,9 @@ def build_learners(base: str, tau: str) -> dict[str, object]:
         Name of the base learner, a key of ``base_learners.BASE_LEARNERS``.
     tau : str
         Name of the true CATE; only the oracle benchmark uses it.
+    include_oracle : bool, default True
+        Whether to include the infeasible oracle DR benchmark. It is left out
+        wherever only feasible estimators make sense, e.g. model selection.
 
     Returns
     -------
@@ -84,13 +89,15 @@ def build_learners(base: str, tau: str) -> dict[str, object]:
         Learner name -> unfitted estimator.
     """
     make = BASE_LEARNERS[base]
-    return {
+    learners = {
         "S": SLearner(make()),
         "T": TLearner(make()),
         "X": XLearner(make()),
         "DR": DRLearner(make()),
-        "DR-oracle": OracleDRLearner(make(), TAU_FUNCTIONS[tau]),
     }
+    if include_oracle:
+        learners["DR-oracle"] = OracleDRLearner(make(), TAU_FUNCTIONS[tau])
+    return learners
 
 
 def replication_rng(seed: int, scenario: Scenario, rep: int) -> np.random.Generator:
@@ -174,6 +181,7 @@ def run_study(
     seed: int,
     n_jobs: int = 1,
     n_test: int = N_TEST,
+    replication: Callable[..., list[dict]] = run_replication,
 ) -> pd.DataFrame:
     """Run ``n_reps`` replications of every scenario, in parallel.
 
@@ -191,15 +199,19 @@ def run_study(
         Number of worker processes (``-1`` uses all cores).
     n_test : int, default N_TEST
         Size of each test draw.
+    replication : callable, default run_replication
+        Function run once per (scenario, rep), with the same signature as
+        ``run_replication``; ``selection.run_selection_replication`` is the
+        other one.
 
     Returns
     -------
     DataFrame
-        Raw results, one row per (scenario, replication, base, learner).
+        Raw results, one row per record returned by ``replication``.
     """
     jobs = [(scenario, rep) for scenario in scenarios for rep in range(n_reps)]
     batches = Parallel(n_jobs=n_jobs)(
-        delayed(run_replication)(scenario, tuple(bases), rep, seed, n_test)
+        delayed(replication)(scenario, tuple(bases), rep, seed, n_test)
         for scenario, rep in jobs
     )
     return pd.DataFrame([record for batch in batches for record in batch])

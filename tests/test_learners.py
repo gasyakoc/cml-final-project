@@ -93,3 +93,12 @@ def test_run_study_pairs_learners_on_the_same_data():
 
     rerun = run_study([Scenario(400, 0.25, "simple")], bases=("rf",), n_reps=2, seed=1)
     np.testing.assert_allclose(results["rmse"], rerun["rmse"])
+
+
+@pytest.mark.parametrize("base", ["rf_cv", "spline"])
+def test_other_base_learners_run_inside_the_study(base):
+    results = run_study(
+        [Scenario(300, 0.25, "complex")], bases=(base,), n_reps=1, seed=2
+    )
+    assert len(results) == 5
+    assert np.isfinite(results["rmse"]).all()
