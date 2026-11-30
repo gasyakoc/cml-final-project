@@ -7,3 +7,6 @@ __pycache__/
 .DS_Store
 .quarto/
 writeup/*_files/
+
+/.quarto/
+**/*.quarto_ipynb

@@ -5,6 +5,8 @@
   forests, with the oracle DR benchmark.
 - ``spline``: the same comparison at n = 2000 on a smooth, additive base
   learner, to check that the ranking is not an artefact of random forests.
+  Adds the X-learner with the true outcome models, which isolates the error
+  that misspecified outcome models pass on to the X-learner.
 - ``selection``: can criteria computed without the true CATE pick the most
   accurate learner?
 """
@@ -38,6 +40,9 @@ class Study:
     kind : str, default "accuracy"
         ``"accuracy"`` scores learners against the true CATE;
         ``"selection"`` also computes the validation criteria.
+    oracles : tuple of str, default ("DR",)
+        Learners run a second time with the true outcome models (accuracy
+        studies only); see ``experiment.build_learners``.
     """
 
     name: str
@@ -46,6 +51,7 @@ class Study:
     bases: tuple[str, ...]
     n_reps: int
     kind: str = "accuracy"
+    oracles: tuple[str, ...] = ("DR",)
 
 
 def _grid(sample_sizes: tuple[int, ...]) -> tuple[Scenario, ...]:
@@ -88,6 +94,7 @@ SPLINE = Study(
     scenarios=_grid((2000,)),
     bases=("spline",),
     n_reps=N_REPS,
+    oracles=("DR", "X"),
 )
 
 SELECTION = Study(

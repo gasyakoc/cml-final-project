@@ -1,12 +1,15 @@
+from functools import partial
+
 import numpy as np
 import pytest
 from sklearn.linear_model import LinearRegression
 
 from cate_sim.dgp import mu0, simulate, tau_simple, tau_zero
-from cate_sim.experiment import Scenario, run_study
+from cate_sim.experiment import Scenario, run_replication, run_study
 from cate_sim.learners import (
     DRLearner,
     OracleDRLearner,
+    OracleXLearner,
     SLearner,
     TLearner,
     XLearner,
@@ -81,6 +84,28 @@ def test_oracle_differs_from_dr_only_in_the_outcome_models():
     assert len(oracle.effect_models_) == 2
     grid = np.column_stack([np.linspace(0, 1, 5), np.full((5, 4), 0.5)])
     np.testing.assert_allclose(oracle.predict(grid), tau_simple(grid), atol=0.4)
+
+
+def test_oracle_x_imputes_from_the_true_outcome_models():
+    """With the true outcome models the imputed effects are tau plus noise, so
+    a linear second stage recovers a linear CATE even though linear outcome
+    models would miss the curved control surface."""
+    data = simulate(4000, 0.25, tau_simple, np.random.default_rng(9))
+    oracle = OracleXLearner(LinearRegression(), tau_simple).fit(data.X, data.W, data.Y)
+    grid = np.column_stack([np.linspace(0, 1, 5), np.full((5, 4), 0.5)])
+    np.testing.assert_allclose(oracle.predict(grid), tau_simple(grid), atol=0.15)
+    assert oracle.weight_ == pytest.approx(0.25)
+
+
+def test_run_study_adds_the_requested_oracles():
+    results = run_study(
+        [Scenario(400, 0.25, "simple")],
+        bases=("rf",),
+        n_reps=1,
+        seed=1,
+        replication=partial(run_replication, oracles=("DR", "X")),
+    )
+    assert set(results["learner"]) == {"S", "T", "X", "DR", "DR-oracle", "X-oracle"}
 
 
 def test_run_study_pairs_learners_on_the_same_data():

@@ -14,6 +14,7 @@ is given; a summary table with Monte Carlo standard errors is printed.
 
 import argparse
 import time
+from functools import partial
 from pathlib import Path
 
 import pandas as pd
@@ -87,6 +88,10 @@ def main() -> None:
     n_reps = args.n_reps or study.n_reps
     path = args.out or OUTPUT_DIR / f"{study.name}.csv"
 
+    replication = REPLICATIONS[study.kind]
+    if study.kind == "accuracy":
+        replication = partial(replication, oracles=study.oracles)
+
     start = time.perf_counter()
     results = run_study(
         study.scenarios,
@@ -94,7 +99,7 @@ def main() -> None:
         n_reps,
         seed=SEED,
         n_jobs=args.n_jobs,
-        replication=REPLICATIONS[study.kind],
+        replication=replication,
     )
     elapsed = time.perf_counter() - start
 

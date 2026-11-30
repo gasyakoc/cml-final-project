@@ -200,7 +200,7 @@ def run_selection_replication(
         pseudo = dr_pseudo_outcome(W_val, Y_val, mu0_hat, mu1_hat, e)
         m_hat = (1.0 - e) * mu0_hat + e * mu1_hat
 
-        candidates = build_learners(base, scenario.tau, include_oracle=False)
+        candidates = build_learners(base, scenario.tau, oracles=())
         for name, learner in candidates.items():
             learner.fit(X_fit, W_fit, Y_fit)
             tau_val = learner.predict(X_val)

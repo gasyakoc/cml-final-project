@@ -12,6 +12,8 @@ Two families are implemented:
 
 - *Combine outcome models* (Künzel et al. 2019): the S-, T- and X-learners
   model the outcome and then arrange the fitted models into an effect estimate.
+  ``OracleXLearner`` is the X-learner given the true outcome models, an
+  infeasible benchmark.
 - *Regress a pseudo-outcome* (Kennedy 2020): the DR-learner builds, for every
   unit, a noisy but unbiased stand-in for its treatment effect and regresses it
   on X. ``OracleDRLearner`` does the same with the true outcome models and is
@@ -179,17 +181,34 @@ class XLearner:
             The fitted estimator.
         """
         treated, control = W == 1, W == 0
-
-        model0 = clone(self.base_learner).fit(X[control], Y[control])
-        model1 = clone(self.base_learner).fit(X[treated], Y[treated])
-
-        imputed_treated = Y[treated] - model0.predict(X[treated])
-        imputed_control = model1.predict(X[control]) - Y[control]
-
+        imputed_treated, imputed_control = self._impute(X, W, Y)
         self.tau1_ = clone(self.base_learner).fit(X[treated], imputed_treated)
         self.tau0_ = clone(self.base_learner).fit(X[control], imputed_control)
         self.weight_ = float(treated.mean())
         return self
+
+    def _impute(
+        self, X: np.ndarray, W: np.ndarray, Y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Imputed effects from the other arm's fitted outcome model.
+
+        Parameters
+        ----------
+        X, W, Y : ndarray
+            The training sample.
+
+        Returns
+        -------
+        tuple of ndarray
+            D1 for the treated units and D0 for the control units.
+        """
+        treated, control = W == 1, W == 0
+        model0 = clone(self.base_learner).fit(X[control], Y[control])
+        model1 = clone(self.base_learner).fit(X[treated], Y[treated])
+        return (
+            Y[treated] - model0.predict(X[treated]),
+            model1.predict(X[control]) - Y[control],
+        )
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         """Estimate the CATE at each row of ``X``.
@@ -207,6 +226,54 @@ class XLearner:
         return self.weight_ * self.tau0_.predict(X) + (
             1.0 - self.weight_
         ) * self.tau1_.predict(X)
+
+
+class OracleXLearner(XLearner):
+    """Infeasible benchmark: the X-learner given the *true* outcome models.
+
+    Identical to ``XLearner`` - same imputed-effect regressions, same weight -
+    except that the imputed effects use the true mu0 and mu1 = mu0 + tau,
+
+        D1_i = Y_i - mu0(X_i)   (treated),
+        D0_i = mu1(X_i) - Y_i   (control),
+
+    so they equal the effect plus outcome noise. The gap between ``XLearner``
+    and this oracle is the error that the fitted outcome models pass on to the
+    X-learner's effect estimate.
+
+    Parameters
+    ----------
+    base_learner : sklearn regressor
+        Unfitted template for the two imputed-effect regressions.
+    tau_fn : callable
+        The true CATE of the simulation. The control surface is ``dgp.mu0``.
+    """
+
+    def __init__(self, base_learner: RegressorMixin, tau_fn: TauFunction):
+        super().__init__(base_learner)
+        self.tau_fn = tau_fn
+
+    def _impute(
+        self, X: np.ndarray, W: np.ndarray, Y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Imputed effects from the true outcome models.
+
+        Parameters
+        ----------
+        X, W, Y : ndarray
+            The training sample.
+
+        Returns
+        -------
+        tuple of ndarray
+            D1 for the treated units and D0 for the control units.
+        """
+        treated, control = W == 1, W == 0
+        Xc = X[control]
+        return (
+            Y[treated] - mu0(X[treated]),
+            mu0(Xc) + self.tau_fn(Xc) - Y[control],
+        )
 
 
 def dr_pseudo_outcome(

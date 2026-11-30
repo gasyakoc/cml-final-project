@@ -70,6 +70,7 @@ def apply_style() -> None:
             "savefig.dpi": 300,
             "savefig.bbox": "tight",
             "svg.fonttype": "path",
+            "svg.hashsalt": "cate-sim",
             "font.size": 8,
             "axes.titlesize": 8.5,
             "axes.labelsize": 8,
@@ -201,7 +202,7 @@ def crossover_figure(results: pd.DataFrame, base: str = "rf_cv") -> Figure:
         reference line at 1 the DR-learner is more accurate.
     """
     ratios = paired_log_ratio(results).query("base == @base")
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.3), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.1), sharey=True)
     for ax, tau in zip(axes, TAU_TITLES, strict=True):
         ax.axhline(1.0, color=INK_SECONDARY, lw=0.8)
         for n, colour in SAMPLE_SIZE_COLOURS.items():
@@ -257,7 +258,7 @@ def mechanism_figure(
         between the oracle and the X-learner is what remains when they are
         perfect.
     """
-    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.1), sharey=True)
     for ax, (base, base_label) in zip(axes, BASE_LABELS.items(), strict=True):
         for learner, style in LEARNER_STYLES.items():
             cell = summary.query(
@@ -294,7 +295,7 @@ def selection_figure(selection_summary: pd.DataFrame) -> Figure:
         One panel per CATE shape. Regret is the chosen learner's RMSE minus
         the best learner's RMSE in the same replication; zero is perfect.
     """
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.4), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.1), sharey=True)
     for ax, tau in zip(axes, TAU_TITLES, strict=True):
         for policy, style in POLICY_STYLES.items():
             cell = selection_summary.query(

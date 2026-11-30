@@ -52,7 +52,7 @@ def ratio_table(results: pd.DataFrame, n: int) -> str:
     shares = sorted(ratios["propensity"].unique())
     lines = [
         "| Base learner | CATE | " + " | ".join(f"{e:.0%}" for e in shares) + " |",
-        "|---|---|" + "---:|" * len(shares),
+        "|:---|:---|" + "---:|" * len(shares),
     ]
     for base, base_label in RATIO_ROWS.items():
         for tau, tau_label in TAU_TITLES.items():
@@ -112,6 +112,9 @@ def rmse_table(summary: pd.DataFrame, n: int, tau: str, base: str) -> str:
 def save(fig, path: Path) -> None:
     """Write a figure as SVG (for the write-up) and PNG (for previews).
 
+    Dates are left out of the metadata and SVG element ids are seeded (see
+    ``plotting.apply_style``), so unchanged results give byte-identical files.
+
     Parameters
     ----------
     fig : Figure
@@ -120,7 +123,8 @@ def save(fig, path: Path) -> None:
         Output path without suffix.
     """
     for suffix in (".svg", ".png"):
-        fig.savefig(path.with_suffix(suffix))
+        metadata = {"Date": None} if suffix == ".svg" else {"Software": None}
+        fig.savefig(path.with_suffix(suffix), metadata=metadata)
 
 
 def main() -> None:

@@ -1,0 +1,6 @@
+# Makes the repository root the Quarto project, so the write-up can embed
+# figures from ../figures. Render with: quarto render writeup/writeup.qmd
+project:
+  type: default
+  render:
+    - writeup/writeup.qmd

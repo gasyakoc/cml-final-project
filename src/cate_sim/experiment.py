@@ -26,6 +26,7 @@ from cate_sim.dgp import TAU_FUNCTIONS, simulate
 from cate_sim.learners import (
     DRLearner,
     OracleDRLearner,
+    OracleXLearner,
     SLearner,
     TLearner,
     XLearner,
@@ -68,8 +69,11 @@ class Scenario:
         )
 
 
+ORACLES = {"DR": OracleDRLearner, "X": OracleXLearner}
+
+
 def build_learners(
-    base: str, tau: str, include_oracle: bool = True
+    base: str, tau: str, oracles: Sequence[str] = ("DR",)
 ) -> dict[str, object]:
     """Create one unfitted instance of every estimator on a given base learner.
 
@@ -78,10 +82,11 @@ def build_learners(
     base : str
         Name of the base learner, a key of ``base_learners.BASE_LEARNERS``.
     tau : str
-        Name of the true CATE; only the oracle benchmark uses it.
-    include_oracle : bool, default True
-        Whether to include the infeasible oracle DR benchmark. It is left out
-        wherever only feasible estimators make sense, e.g. model selection.
+        Name of the true CATE; only the oracle benchmarks use it.
+    oracles : sequence of str, default ("DR",)
+        Learners whose infeasible version with the true outcome models is
+        added, as ``"<name>-oracle"``; keys of ``ORACLES``. Empty wherever only
+        feasible estimators make sense, e.g. model selection.
 
     Returns
     -------
@@ -95,8 +100,8 @@ def build_learners(
         "X": XLearner(make()),
         "DR": DRLearner(make()),
     }
-    if include_oracle:
-        learners["DR-oracle"] = OracleDRLearner(make(), TAU_FUNCTIONS[tau])
+    for name in oracles:
+        learners[f"{name}-oracle"] = ORACLES[name](make(), TAU_FUNCTIONS[tau])
     return learners
 
 
@@ -127,6 +132,7 @@ def run_replication(
     rep: int,
     seed: int,
     n_test: int = N_TEST,
+    oracles: Sequence[str] = ("DR",),
 ) -> list[dict]:
     """Draw one training and one test experiment, fit and score every learner.
 
@@ -142,6 +148,8 @@ def run_replication(
         Study-level seed.
     n_test : int, default N_TEST
         Size of the independent test draw used for scoring.
+    oracles : sequence of str, default ("DR",)
+        Oracle benchmarks to add; see ``build_learners``.
 
     Returns
     -------
@@ -157,7 +165,7 @@ def run_replication(
 
     records = []
     for base in bases:
-        for name, learner in build_learners(base, scenario.tau).items():
+        for name, learner in build_learners(base, scenario.tau, oracles).items():
             start = time.perf_counter()
             estimate = learner.fit(train.X, train.W, train.Y).predict(test.X)
             records.append(
