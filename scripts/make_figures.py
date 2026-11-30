@@ -16,15 +16,61 @@ import pandas as pd
 
 from cate_sim.metrics import summarise
 from cate_sim.plotting import (
+    TAU_TITLES,
     apply_style,
     crossover_figure,
     mechanism_figure,
+    paired_log_ratio,
     selection_figure,
 )
 from cate_sim.selection import choose, summarise_selection
 
 ROOT = Path(__file__).resolve().parent.parent
 LEARNER_ORDER = ["S", "T", "X", "DR", "DR-oracle"]
+RATIO_ROWS = {"rf": "Fixed forest", "rf_cv": "Tuned forest", "spline": "Spline"}
+
+
+def ratio_table(results: pd.DataFrame, n: int) -> str:
+    """Markdown table of the paired DR / X RMSE ratio by base learner and CATE.
+
+    Parameters
+    ----------
+    results : DataFrame
+        Raw accuracy results, possibly from several studies.
+    n : int
+        Sample size.
+
+    Returns
+    -------
+    str
+        A Markdown table with one row per (base learner, CATE shape) and one
+        column per treated share. Bold: the DR-learner is more accurate (the
+        interval of two Monte Carlo standard errors lies below 1). Dagger: the
+        interval contains 1.
+    """
+    ratios = paired_log_ratio(results).query("n == @n")
+    shares = sorted(ratios["propensity"].unique())
+    lines = [
+        "| Base learner | CATE | " + " | ".join(f"{e:.0%}" for e in shares) + " |",
+        "|---|---|" + "---:|" * len(shares),
+    ]
+    for base, base_label in RATIO_ROWS.items():
+        for tau, tau_label in TAU_TITLES.items():
+            cell = ratios.query("base == @base and tau == @tau")
+            if cell.empty:
+                continue
+            entries = []
+            for row in cell.sort_values("propensity").itertuples():
+                text = f"{row.ratio:.2f}"
+                if row.high < 1:
+                    text = f"**{text}**"
+                elif row.low <= 1:
+                    text = f"{text}†"
+                entries.append(text)
+            lines.append(
+                f"| {base_label} | {tau_label} | " + " | ".join(entries) + " |"
+            )
+    return "\n".join(lines) + "\n"
 
 
 def rmse_table(summary: pd.DataFrame, n: int, tau: str, base: str) -> str:
@@ -97,7 +143,11 @@ def main() -> None:
         args.output_dir / "fig3_selection",
     )
 
-    spline_summary = summarise(pd.read_csv(args.input_dir / "spline.csv"))
+    spline = pd.read_csv(args.input_dir / "spline.csv")
+    spline_summary = summarise(spline)
+    (args.output_dir / "table_ratio_n2000.md").write_text(
+        ratio_table(pd.concat([crossover, spline]), n=2000)
+    )
     tables = {
         "table_rmse_tuned_n2000.md": (crossover_summary, 2000, "simple", "rf_cv"),
         "table_rmse_tuned_n8000.md": (crossover_summary, 8000, "simple", "rf_cv"),
