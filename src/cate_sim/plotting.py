@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.figure import Figure
 
+from cate_sim.metrics import paired_log_ratio
 from cate_sim.studies import PROPENSITIES
 
 INK = "#0b0b0b"
@@ -152,37 +153,6 @@ def _log_y(ax: plt.Axes, ticks: list[float], suffix: str = "") -> None:
     ax.yaxis.set_major_locator(mticker.FixedLocator(ticks))
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:g}{suffix}"))
     ax.yaxis.set_minor_locator(mticker.NullLocator())
-
-
-def paired_log_ratio(
-    results: pd.DataFrame, numerator: str = "DR", denominator: str = "X"
-) -> pd.DataFrame:
-    """Geometric-mean RMSE ratio of two learners, paired within replications.
-
-    Parameters
-    ----------
-    results : DataFrame
-        Raw accuracy results (one row per scenario, rep, base, learner).
-    numerator, denominator : str
-        Learners to compare.
-
-    Returns
-    -------
-    DataFrame
-        One row per (n, propensity, tau, base) with ``ratio`` =
-        exp(mean log(RMSE_num / RMSE_den)), and ``low`` / ``high`` at two
-        Monte Carlo standard errors of the mean log ratio.
-    """
-    keys = ["n", "propensity", "tau", "base"]
-    wide = results.pivot_table(index=[*keys, "rep"], columns="learner", values="rmse")
-    log_ratio = np.log(wide[numerator] / wide[denominator]).groupby(level=keys)
-    out = pd.DataFrame(
-        {"mean": log_ratio.mean(), "se": log_ratio.std() / np.sqrt(log_ratio.count())}
-    ).reset_index()
-    out["ratio"] = np.exp(out["mean"])
-    out["low"] = np.exp(out["mean"] - 2 * out["se"])
-    out["high"] = np.exp(out["mean"] + 2 * out["se"])
-    return out
 
 
 def crossover_figure(results: pd.DataFrame, base: str = "rf_cv") -> Figure:

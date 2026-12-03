@@ -22,9 +22,8 @@ import pandas as pd
 from cate_sim.experiment import run_replication, run_study
 from cate_sim.metrics import summarise
 from cate_sim.selection import choose, run_selection_replication, summarise_selection
-from cate_sim.studies import STUDIES
+from cate_sim.studies import SEED, STUDIES
 
-SEED = 20261211
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "simulation_output"
 
 REPLICATIONS = {"accuracy": run_replication, "selection": run_selection_replication}

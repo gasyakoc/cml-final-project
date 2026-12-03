@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from cate_sim.dgp import TAU_FUNCTIONS
 from cate_sim.experiment import Scenario
 
+SEED = 20261211  # study-level seed of every saved result in simulation_output/
 PROPENSITIES = (0.02, 0.05, 0.10, 0.25, 0.50)
 SAMPLE_SIZES = (500, 2000, 8000)
 N_REPS = 100
