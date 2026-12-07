@@ -29,7 +29,7 @@ from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import SplineTransformer
 
 N_TREES = 100
-LEAF_GRID = (1, 5, 20, 50)
+LEAF_GRID = (1, 5, 20, 50, 100, 200, 500, 1000)
 SPLINE_KNOTS = 6
 RIDGE_ALPHAS = tuple(np.logspace(-3, 3, 13))
 
@@ -68,8 +68,11 @@ def tuned_random_forest(
 
     Parameters
     ----------
-    leaf_grid : sequence of int, default (1, 5, 20, 50)
-        Candidate values for ``min_samples_leaf``.
+    leaf_grid : sequence of int, default LEAF_GRID
+        Candidate values for ``min_samples_leaf``. The grid reaches 1,000
+        because a pseudo-outcome regression at small treated shares needs
+        far larger leaves than an outcome regression;
+        ``scripts/check_tuning.py`` records which values are chosen.
     cv : int, default 3
         Number of cross-validation folds.
     random_state : int, default 0

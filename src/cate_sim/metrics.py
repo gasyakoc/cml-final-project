@@ -5,7 +5,10 @@ from collections.abc import Sequence
 import numpy as np
 import pandas as pd
 
-GROUP_COLUMNS = ("n", "propensity", "tau", "base", "learner")
+#: Columns that identify one scenario and base learner.
+SCENARIO_COLUMNS = ("n", "propensity", "tau", "base")
+#: Columns that identify one cell of an accuracy comparison.
+GROUP_COLUMNS = (*SCENARIO_COLUMNS, "learner")
 
 
 def rmse(estimate: np.ndarray, truth: np.ndarray) -> float:
@@ -72,7 +75,7 @@ def paired_log_ratio(
         exp(mean log(RMSE_num / RMSE_den)), and ``low`` / ``high`` at two
         Monte Carlo standard errors of the mean log ratio.
     """
-    keys = ["n", "propensity", "tau", "base"]
+    keys = list(SCENARIO_COLUMNS)
     wide = results.pivot_table(index=[*keys, "rep"], columns="learner", values="rmse")
     log_ratio = np.log(wide[numerator] / wide[denominator]).groupby(level=keys)
     out = pd.DataFrame(

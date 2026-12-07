@@ -15,11 +15,14 @@ that is actually most accurate.
   constant e its expectation is e(1 - e) times the true MSE plus a constant.
 - **BLP Lambda** (Chernozhukov et al. 2025, eq. 3.11): |beta_2|^2 Var(S), the
   strength of the best linear predictor of the CATE by the estimate S,
-  estimated with their Strategy A (eq. 3.1). It rewards ranking units
-  correctly rather than being on the right scale, and is maximised.
+  estimated with their Strategy A (eq. 3.1). In the population
+  Lambda = Corr(tau, S)^2 Var(tau) (their eq. 3.11), so it rewards an estimate
+  that is linearly correlated with the CATE, whatever its scale, and is
+  maximised. With no heterogeneity it is zero for every candidate.
 
-Both losses are unbiased for differences in MSE between candidates; what
-separates them in practice is how noisy they are.
+The DR loss is unbiased for differences in MSE between candidates and the R
+loss for e(1 - e) times those differences, so both rank candidates without
+bias; what separates them in practice is how noisy they are.
 """
 
 from collections.abc import Sequence
@@ -32,7 +35,7 @@ from cate_sim.base_learners import BASE_LEARNERS
 from cate_sim.dgp import TAU_FUNCTIONS, simulate
 from cate_sim.experiment import N_TEST, Scenario, build_learners, replication_rng
 from cate_sim.learners import dr_pseudo_outcome
-from cate_sim.metrics import rmse
+from cate_sim.metrics import SCENARIO_COLUMNS, rmse
 
 VALIDATION_SHARE = 0.3
 
@@ -41,8 +44,6 @@ CRITERIA = {"dr_loss": "min", "r_loss": "min", "blp_lambda": "max"}
 
 #: Fixed policies reported alongside the data-driven ones, for comparison.
 FIXED_POLICIES = ("X", "DR")
-
-SCENARIO_COLUMNS = ("n", "propensity", "tau", "base")
 
 
 def dr_loss(tau_hat: np.ndarray, pseudo_outcome: np.ndarray) -> float:

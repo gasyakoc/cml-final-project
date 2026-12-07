@@ -19,9 +19,10 @@ Two families are implemented:
   on X. ``OracleDRLearner`` does the same with the true outcome models and is
   an infeasible benchmark, not an estimator.
 
-All estimators use the design's assignment probability e = n_treated / n, which
-a completely randomized experiment knows exactly. None of them is valid for
-observational data without further identification assumptions.
+The X- and DR-learners use the design's assignment probability
+e = n_treated / n, which a completely randomized experiment knows exactly; the
+S- and T-learners do not need it. None of them is valid for observational data
+without further identification assumptions.
 """
 
 import numpy as np

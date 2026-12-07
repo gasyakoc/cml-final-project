@@ -9,10 +9,9 @@ the walkthrough notebook.
 import pandas as pd
 
 from cate_sim.metrics import paired_log_ratio
-from cate_sim.plotting import TAU_TITLES
+from cate_sim.plotting import BASE_LABELS, TAU_TITLES
 
 LEARNER_ORDER = ["S", "T", "X", "DR", "DR-oracle"]
-RATIO_ROWS = {"rf": "Fixed forest", "rf_cv": "Tuned forest", "spline": "Spline"}
 
 
 def ratio_table(results: pd.DataFrame, n: int) -> str:
@@ -39,7 +38,7 @@ def ratio_table(results: pd.DataFrame, n: int) -> str:
         "| Base learner | CATE | " + " | ".join(f"{e:.0%}" for e in shares) + " |",
         "|:---|:---|" + "---:|" * len(shares),
     ]
-    for base, base_label in RATIO_ROWS.items():
+    for base, base_label in BASE_LABELS.items():
         for tau, tau_label in TAU_TITLES.items():
             cell = ratios.query("base == @base and tau == @tau")
             if cell.empty:

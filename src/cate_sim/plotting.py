@@ -34,8 +34,13 @@ LEARNER_STYLES = {
         "marker": "D",
     },
 }
-SAMPLE_SIZE_COLOURS = {500: "#6da7ec", 2000: "#2a78d6", 8000: "#184f95"}
-BASE_LABELS = {"rf": "Fixed forest", "rf_cv": "Tuned forest"}
+SAMPLE_SIZE_STYLES = {
+    500: {"color": "#6da7ec", "marker": "o"},
+    2000: {"color": "#2a78d6", "marker": "s"},
+    8000: {"color": "#184f95", "marker": "D"},
+}
+BASE_LABELS = {"rf": "Fixed forest", "rf_cv": "Tuned forest", "spline": "Spline"}
+FOREST_BASES = ("rf", "rf_cv")
 POLICY_STYLES = {
     "dr_loss": {"label": "DR loss", "color": "#1baf7a", "ls": "-", "marker": "o"},
     "r_loss": {"label": "R loss", "color": "#e87ba4", "ls": "-", "marker": "s"},
@@ -58,7 +63,7 @@ TAU_TITLES = {
     "simple": "Simple effect",
     "complex": "Complex effect",
 }
-SHARE_LABELS = ["2%", "5%", "10%", "25%", "50%"]
+SHARE_LABELS = [f"{share:.0%}" for share in PROPENSITIES]
 RATIO_TICKS = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6]
 RMSE_TICKS = [0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2]
 
@@ -175,14 +180,14 @@ def crossover_figure(results: pd.DataFrame, base: str = "rf_cv") -> Figure:
     fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.1), sharey=True)
     for ax, tau in zip(axes, TAU_TITLES, strict=True):
         ax.axhline(1.0, color=INK_SECONDARY, lw=0.8)
-        for n, colour in SAMPLE_SIZE_COLOURS.items():
+        for n, style in SAMPLE_SIZE_STYLES.items():
             cell = ratios.query("tau == @tau and n == @n").sort_values("propensity")
             ax.errorbar(
                 cell["propensity"],
                 cell["ratio"],
                 yerr=[cell["ratio"] - cell["low"], cell["high"] - cell["ratio"]],
-                color=colour,
-                marker="o",
+                color=style["color"],
+                marker=style["marker"],
                 markeredgecolor="white",
                 markeredgewidth=0.8,
                 elinewidth=0.8,
@@ -229,7 +234,7 @@ def mechanism_figure(
         perfect.
     """
     fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.1), sharey=True)
-    for ax, (base, base_label) in zip(axes, BASE_LABELS.items(), strict=True):
+    for ax, base in zip(axes, FOREST_BASES, strict=True):
         for learner, style in LEARNER_STYLES.items():
             cell = summary.query(
                 "n == @n and tau == @tau and base == @base and learner == @learner"
@@ -242,7 +247,7 @@ def mechanism_figure(
                 style,
             )
         _share_axis(ax)
-        ax.set_title(base_label, loc="left")
+        ax.set_title(BASE_LABELS[base], loc="left")
     _log_y(axes[0], RMSE_TICKS)
     axes[0].set_ylabel("RMSE of the CATE estimate")
     handles, labels = axes[0].get_legend_handles_labels()
@@ -265,7 +270,7 @@ def selection_figure(selection_summary: pd.DataFrame) -> Figure:
         One panel per CATE shape. Regret is the chosen learner's RMSE minus
         the best learner's RMSE in the same replication; zero is perfect.
     """
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.1), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.1))
     for ax, tau in zip(axes, TAU_TITLES, strict=True):
         for policy, style in POLICY_STYLES.items():
             cell = selection_summary.query(
