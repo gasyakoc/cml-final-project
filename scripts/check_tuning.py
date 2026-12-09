@@ -1,4 +1,4 @@
-"""Record which leaf sizes the tuned forest chooses, to show the grid does not bind.
+"""Record which leaf sizes the tuned forest chooses, to check where the grid binds.
 
 Example
 -------

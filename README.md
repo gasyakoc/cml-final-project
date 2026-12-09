@@ -23,8 +23,9 @@ In a randomized experiment the propensity score is known, so the DR-learner
 without bias however poor its outcome models are. The price is variance: its
 pseudo-outcome weights each treated unit's residual by 1/e, so the noise grows
 as the treated share e shrinks. The X-learner (Künzel et al. 2019) was designed
-for exactly that unbalanced regime. The two papers' simulations do not
-overlap, so this project asks:
+for exactly that unbalanced regime. Kennedy's simulations compare the two
+learners only with no effect, an estimated propensity score and half of the
+units treated overall, so this project asks:
 
 > In a randomized experiment, when does the DR-learner's guarantee pay off
 > against the X-learner, and can a practitioner who never observes the true
@@ -35,21 +36,29 @@ X-learners in one setting with an untuned random forest.
 
 ## Main findings
 
-- **With forests the X-learner is the safer default.** With the demonstration's
-  fixed forest the DR-learner loses in all 45 scenarios. With a tuned forest it
-  never wins significantly and ties in 7 of 45, mostly when the effect is
-  complex and at least 10% of units are treated.
-- **Why.** With the fixed forest even the DR-learner given the true outcome
-  models loses, so the second stage fails to smooth the pseudo-outcome noise.
-  With the tuned forest and the simple effect, most of what remains at small
-  treated shares is the cost of estimating the outcome models.
-- **Where the guarantee pays off.** With additive splines, which cannot
+- **With the demonstration's forest the X-learner wins everywhere.** With
+  leaves of five units the DR-learner loses in all 45 scenarios, even when
+  given the true outcome models: its second stage cannot average away the
+  pseudo-outcome noise.
+- **Allowed to smooth heavily, the DR-learner catches up as data grow.** With
+  the leaf size tuned by cross-validation from a grid reaching 1,000, the
+  DR-learner's second stage picks leaves of 100–500 (the X-learner's
+  regressions 5–50). The DR-learner then wins in 12 of 45 scenarios and ties
+  in 13, and its relative accuracy improves with both the treated share and
+  the sample size: at 2% treated the X-learner wins in 8 of 9 scenarios, while
+  at n = 8,000 with at least 5% treated the DR-learner is at least as accurate
+  in all 12. With an effect its gains are small (at most 11%) and its losses
+  larger (up to 31%).
+- **Why.** With the tuned forest, the DR-learner given the true outcome models
+  matches or beats the X-learner. What remains at small treated shares is the
+  cost of estimating the outcome models, and it shrinks as n grows.
+- **Where the guarantee pays off most.** With additive splines, which cannot
   represent an interaction in the outcome surface, the X-learner inherits that
   error and the DR-learner does not: with no effect and at least 10% treated,
   the DR-learner's error is 19–57% lower.
 - **Choosing from the data.** The DR and R losses on a validation split detect
-  when there is no heterogeneity. With 5% or fewer treated they choose worse
-  than always using the X-learner.
+  when there is no effect. With an effect and 10% or fewer treated, no
+  criterion beats always using the X-learner.
 
 ## Repository layout
 
@@ -66,6 +75,7 @@ src/cate_sim/              the package: all reusable code
 └── tables.py              the Markdown tables
 scripts/
 ├── run_simulations.py     runs one study, writes simulation_output/<study>.csv
+├── check_tuning.py        records the tuned forest's leaf sizes (tuning.csv)
 └── make_figures.py        builds figures/ from simulation_output/
 simulation_output/         raw results: one row per replication and learner
 figures/                   figures (SVG, PNG) and tables (Markdown)
@@ -90,9 +100,10 @@ its own Typst typesetter. From the repository root:
 ```bash
 uv sync                                                     # environment from uv.lock
 uv run pytest                                               # unit tests
-uv run python scripts/run_simulations.py --study crossover  # about 8.5 hours
-uv run python scripts/run_simulations.py --study selection  # about 1 hour
+uv run python scripts/run_simulations.py --study crossover  # about 13 hours
+uv run python scripts/run_simulations.py --study selection  # about 3 hours
 uv run python scripts/run_simulations.py --study spline     # under a minute
+uv run python scripts/check_tuning.py                       # about 15 minutes
 uv run python scripts/make_figures.py                       # figures/ and tables
 uv run jupyter lab notebooks/walkthrough.ipynb              # the walkthrough
 quarto render writeup/writeup.qmd                           # writeup/writeup.pdf
@@ -115,7 +126,10 @@ study, `--n-reps 2 --out check.csv` runs two replications per scenario.
 | `selection` | n = 2000, same shares and effects | tuned random forest | S, T, X, DR, chosen by DR loss, R loss or BLP Λ on a 30% validation split | 100 per scenario |
 
 Accuracy is the RMSE of the estimated CATE against the true CATE on an
-independent test sample of 5,000 units; tuning uses training data only. Every
+independent test sample of 5,000 units. The tuned forest chooses the minimum
+leaf size from {1, 5, 20, 50, 100, 200, 500, 1000} by three-fold
+cross-validation on each regression's own target, using training data only;
+`scripts/check_tuning.py` records the chosen sizes. Every
 result is reported as a Monte Carlo mean with its standard error.
 
 ## References

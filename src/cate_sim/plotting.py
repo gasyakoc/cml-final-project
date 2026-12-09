@@ -197,10 +197,10 @@ def crossover_figure(results: pd.DataFrame, base: str = "rf_cv") -> Figure:
         ax.set_title(TAU_TITLES[tau], loc="left")
     _log_y(axes[0], RATIO_TICKS, suffix="×")
     axes[0].set_ylabel("RMSE ratio, DR / X")
-    axes[0].annotate(
+    axes[2].annotate(
         "DR better below",
         xy=(0.02, 1.0),
-        xytext=(0, -9),
+        xytext=(0, -18),
         textcoords="offset points",
         fontsize=7,
         color=INK_SECONDARY,

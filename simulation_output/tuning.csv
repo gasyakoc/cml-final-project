@@ -1,0 +1,811 @@
+n,propensity,tau,rep,learner,regression,leaf
+500,0.02,zero,0,X,treated effects,5
+500,0.02,zero,0,X,control effects,5
+500,0.02,zero,0,DR,"second stage, fold 1",100
+500,0.02,zero,0,DR,"second stage, fold 2",100
+500,0.02,zero,0,DR-oracle,"second stage, fold 1",100
+500,0.02,zero,0,DR-oracle,"second stage, fold 2",100
+500,0.02,zero,1,X,treated effects,5
+500,0.02,zero,1,X,control effects,5
+500,0.02,zero,1,DR,"second stage, fold 1",100
+500,0.02,zero,1,DR,"second stage, fold 2",20
+500,0.02,zero,1,DR-oracle,"second stage, fold 1",100
+500,0.02,zero,1,DR-oracle,"second stage, fold 2",100
+500,0.02,zero,2,X,treated effects,5
+500,0.02,zero,2,X,control effects,5
+500,0.02,zero,2,DR,"second stage, fold 1",100
+500,0.02,zero,2,DR,"second stage, fold 2",100
+500,0.02,zero,2,DR-oracle,"second stage, fold 1",100
+500,0.02,zero,2,DR-oracle,"second stage, fold 2",100
+500,0.02,simple,0,X,treated effects,1
+500,0.02,simple,0,X,control effects,20
+500,0.02,simple,0,DR,"second stage, fold 1",100
+500,0.02,simple,0,DR,"second stage, fold 2",100
+500,0.02,simple,0,DR-oracle,"second stage, fold 1",100
+500,0.02,simple,0,DR-oracle,"second stage, fold 2",100
+500,0.02,simple,1,X,treated effects,5
+500,0.02,simple,1,X,control effects,5
+500,0.02,simple,1,DR,"second stage, fold 1",50
+500,0.02,simple,1,DR,"second stage, fold 2",100
+500,0.02,simple,1,DR-oracle,"second stage, fold 1",100
+500,0.02,simple,1,DR-oracle,"second stage, fold 2",100
+500,0.02,simple,2,X,treated effects,5
+500,0.02,simple,2,X,control effects,20
+500,0.02,simple,2,DR,"second stage, fold 1",100
+500,0.02,simple,2,DR,"second stage, fold 2",100
+500,0.02,simple,2,DR-oracle,"second stage, fold 1",100
+500,0.02,simple,2,DR-oracle,"second stage, fold 2",100
+500,0.02,complex,0,X,treated effects,1
+500,0.02,complex,0,X,control effects,5
+500,0.02,complex,0,DR,"second stage, fold 1",100
+500,0.02,complex,0,DR,"second stage, fold 2",20
+500,0.02,complex,0,DR-oracle,"second stage, fold 1",20
+500,0.02,complex,0,DR-oracle,"second stage, fold 2",20
+500,0.02,complex,1,X,treated effects,5
+500,0.02,complex,1,X,control effects,5
+500,0.02,complex,1,DR,"second stage, fold 1",50
+500,0.02,complex,1,DR,"second stage, fold 2",100
+500,0.02,complex,1,DR-oracle,"second stage, fold 1",100
+500,0.02,complex,1,DR-oracle,"second stage, fold 2",50
+500,0.02,complex,2,X,treated effects,1
+500,0.02,complex,2,X,control effects,1
+500,0.02,complex,2,DR,"second stage, fold 1",50
+500,0.02,complex,2,DR,"second stage, fold 2",100
+500,0.02,complex,2,DR-oracle,"second stage, fold 1",50
+500,0.02,complex,2,DR-oracle,"second stage, fold 2",50
+500,0.05,zero,0,X,treated effects,20
+500,0.05,zero,0,X,control effects,5
+500,0.05,zero,0,DR,"second stage, fold 1",100
+500,0.05,zero,0,DR,"second stage, fold 2",100
+500,0.05,zero,0,DR-oracle,"second stage, fold 1",100
+500,0.05,zero,0,DR-oracle,"second stage, fold 2",100
+500,0.05,zero,1,X,treated effects,20
+500,0.05,zero,1,X,control effects,5
+500,0.05,zero,1,DR,"second stage, fold 1",100
+500,0.05,zero,1,DR,"second stage, fold 2",100
+500,0.05,zero,1,DR-oracle,"second stage, fold 1",100
+500,0.05,zero,1,DR-oracle,"second stage, fold 2",50
+500,0.05,zero,2,X,treated effects,20
+500,0.05,zero,2,X,control effects,20
+500,0.05,zero,2,DR,"second stage, fold 1",100
+500,0.05,zero,2,DR,"second stage, fold 2",100
+500,0.05,zero,2,DR-oracle,"second stage, fold 1",100
+500,0.05,zero,2,DR-oracle,"second stage, fold 2",100
+500,0.05,simple,0,X,treated effects,1
+500,0.05,simple,0,X,control effects,20
+500,0.05,simple,0,DR,"second stage, fold 1",100
+500,0.05,simple,0,DR,"second stage, fold 2",50
+500,0.05,simple,0,DR-oracle,"second stage, fold 1",50
+500,0.05,simple,0,DR-oracle,"second stage, fold 2",20
+500,0.05,simple,1,X,treated effects,5
+500,0.05,simple,1,X,control effects,5
+500,0.05,simple,1,DR,"second stage, fold 1",20
+500,0.05,simple,1,DR,"second stage, fold 2",100
+500,0.05,simple,1,DR-oracle,"second stage, fold 1",20
+500,0.05,simple,1,DR-oracle,"second stage, fold 2",50
+500,0.05,simple,2,X,treated effects,5
+500,0.05,simple,2,X,control effects,5
+500,0.05,simple,2,DR,"second stage, fold 1",50
+500,0.05,simple,2,DR,"second stage, fold 2",100
+500,0.05,simple,2,DR-oracle,"second stage, fold 1",50
+500,0.05,simple,2,DR-oracle,"second stage, fold 2",50
+500,0.05,complex,0,X,treated effects,5
+500,0.05,complex,0,X,control effects,5
+500,0.05,complex,0,DR,"second stage, fold 1",50
+500,0.05,complex,0,DR,"second stage, fold 2",100
+500,0.05,complex,0,DR-oracle,"second stage, fold 1",50
+500,0.05,complex,0,DR-oracle,"second stage, fold 2",5
+500,0.05,complex,1,X,treated effects,20
+500,0.05,complex,1,X,control effects,20
+500,0.05,complex,1,DR,"second stage, fold 1",100
+500,0.05,complex,1,DR,"second stage, fold 2",100
+500,0.05,complex,1,DR-oracle,"second stage, fold 1",100
+500,0.05,complex,1,DR-oracle,"second stage, fold 2",50
+500,0.05,complex,2,X,treated effects,5
+500,0.05,complex,2,X,control effects,5
+500,0.05,complex,2,DR,"second stage, fold 1",20
+500,0.05,complex,2,DR,"second stage, fold 2",100
+500,0.05,complex,2,DR-oracle,"second stage, fold 1",100
+500,0.05,complex,2,DR-oracle,"second stage, fold 2",50
+500,0.1,zero,0,X,treated effects,20
+500,0.1,zero,0,X,control effects,5
+500,0.1,zero,0,DR,"second stage, fold 1",100
+500,0.1,zero,0,DR,"second stage, fold 2",100
+500,0.1,zero,0,DR-oracle,"second stage, fold 1",100
+500,0.1,zero,0,DR-oracle,"second stage, fold 2",100
+500,0.1,zero,1,X,treated effects,20
+500,0.1,zero,1,X,control effects,5
+500,0.1,zero,1,DR,"second stage, fold 1",100
+500,0.1,zero,1,DR,"second stage, fold 2",50
+500,0.1,zero,1,DR-oracle,"second stage, fold 1",100
+500,0.1,zero,1,DR-oracle,"second stage, fold 2",100
+500,0.1,zero,2,X,treated effects,20
+500,0.1,zero,2,X,control effects,1
+500,0.1,zero,2,DR,"second stage, fold 1",100
+500,0.1,zero,2,DR,"second stage, fold 2",100
+500,0.1,zero,2,DR-oracle,"second stage, fold 1",100
+500,0.1,zero,2,DR-oracle,"second stage, fold 2",100
+500,0.1,simple,0,X,treated effects,1
+500,0.1,simple,0,X,control effects,20
+500,0.1,simple,0,DR,"second stage, fold 1",50
+500,0.1,simple,0,DR,"second stage, fold 2",50
+500,0.1,simple,0,DR-oracle,"second stage, fold 1",50
+500,0.1,simple,0,DR-oracle,"second stage, fold 2",50
+500,0.1,simple,1,X,treated effects,1
+500,0.1,simple,1,X,control effects,20
+500,0.1,simple,1,DR,"second stage, fold 1",100
+500,0.1,simple,1,DR,"second stage, fold 2",100
+500,0.1,simple,1,DR-oracle,"second stage, fold 1",100
+500,0.1,simple,1,DR-oracle,"second stage, fold 2",50
+500,0.1,simple,2,X,treated effects,5
+500,0.1,simple,2,X,control effects,5
+500,0.1,simple,2,DR,"second stage, fold 1",50
+500,0.1,simple,2,DR,"second stage, fold 2",50
+500,0.1,simple,2,DR-oracle,"second stage, fold 1",50
+500,0.1,simple,2,DR-oracle,"second stage, fold 2",20
+500,0.1,complex,0,X,treated effects,1
+500,0.1,complex,0,X,control effects,1
+500,0.1,complex,0,DR,"second stage, fold 1",50
+500,0.1,complex,0,DR,"second stage, fold 2",100
+500,0.1,complex,0,DR-oracle,"second stage, fold 1",50
+500,0.1,complex,0,DR-oracle,"second stage, fold 2",50
+500,0.1,complex,1,X,treated effects,1
+500,0.1,complex,1,X,control effects,1
+500,0.1,complex,1,DR,"second stage, fold 1",20
+500,0.1,complex,1,DR,"second stage, fold 2",20
+500,0.1,complex,1,DR-oracle,"second stage, fold 1",20
+500,0.1,complex,1,DR-oracle,"second stage, fold 2",20
+500,0.1,complex,2,X,treated effects,1
+500,0.1,complex,2,X,control effects,5
+500,0.1,complex,2,DR,"second stage, fold 1",100
+500,0.1,complex,2,DR,"second stage, fold 2",20
+500,0.1,complex,2,DR-oracle,"second stage, fold 1",100
+500,0.1,complex,2,DR-oracle,"second stage, fold 2",20
+500,0.25,zero,0,X,treated effects,20
+500,0.25,zero,0,X,control effects,20
+500,0.25,zero,0,DR,"second stage, fold 1",100
+500,0.25,zero,0,DR,"second stage, fold 2",100
+500,0.25,zero,0,DR-oracle,"second stage, fold 1",100
+500,0.25,zero,0,DR-oracle,"second stage, fold 2",100
+500,0.25,zero,1,X,treated effects,50
+500,0.25,zero,1,X,control effects,20
+500,0.25,zero,1,DR,"second stage, fold 1",100
+500,0.25,zero,1,DR,"second stage, fold 2",100
+500,0.25,zero,1,DR-oracle,"second stage, fold 1",100
+500,0.25,zero,1,DR-oracle,"second stage, fold 2",100
+500,0.25,zero,2,X,treated effects,50
+500,0.25,zero,2,X,control effects,20
+500,0.25,zero,2,DR,"second stage, fold 1",100
+500,0.25,zero,2,DR,"second stage, fold 2",100
+500,0.25,zero,2,DR-oracle,"second stage, fold 1",100
+500,0.25,zero,2,DR-oracle,"second stage, fold 2",100
+500,0.25,simple,0,X,treated effects,20
+500,0.25,simple,0,X,control effects,20
+500,0.25,simple,0,DR,"second stage, fold 1",50
+500,0.25,simple,0,DR,"second stage, fold 2",20
+500,0.25,simple,0,DR-oracle,"second stage, fold 1",50
+500,0.25,simple,0,DR-oracle,"second stage, fold 2",20
+500,0.25,simple,1,X,treated effects,20
+500,0.25,simple,1,X,control effects,5
+500,0.25,simple,1,DR,"second stage, fold 1",20
+500,0.25,simple,1,DR,"second stage, fold 2",50
+500,0.25,simple,1,DR-oracle,"second stage, fold 1",50
+500,0.25,simple,1,DR-oracle,"second stage, fold 2",50
+500,0.25,simple,2,X,treated effects,20
+500,0.25,simple,2,X,control effects,50
+500,0.25,simple,2,DR,"second stage, fold 1",100
+500,0.25,simple,2,DR,"second stage, fold 2",50
+500,0.25,simple,2,DR-oracle,"second stage, fold 1",100
+500,0.25,simple,2,DR-oracle,"second stage, fold 2",50
+500,0.25,complex,0,X,treated effects,5
+500,0.25,complex,0,X,control effects,5
+500,0.25,complex,0,DR,"second stage, fold 1",20
+500,0.25,complex,0,DR,"second stage, fold 2",20
+500,0.25,complex,0,DR-oracle,"second stage, fold 1",5
+500,0.25,complex,0,DR-oracle,"second stage, fold 2",20
+500,0.25,complex,1,X,treated effects,5
+500,0.25,complex,1,X,control effects,5
+500,0.25,complex,1,DR,"second stage, fold 1",100
+500,0.25,complex,1,DR,"second stage, fold 2",50
+500,0.25,complex,1,DR-oracle,"second stage, fold 1",20
+500,0.25,complex,1,DR-oracle,"second stage, fold 2",20
+500,0.25,complex,2,X,treated effects,20
+500,0.25,complex,2,X,control effects,5
+500,0.25,complex,2,DR,"second stage, fold 1",5
+500,0.25,complex,2,DR,"second stage, fold 2",50
+500,0.25,complex,2,DR-oracle,"second stage, fold 1",1
+500,0.25,complex,2,DR-oracle,"second stage, fold 2",50
+500,0.5,zero,0,X,treated effects,50
+500,0.5,zero,0,X,control effects,50
+500,0.5,zero,0,DR,"second stage, fold 1",50
+500,0.5,zero,0,DR,"second stage, fold 2",100
+500,0.5,zero,0,DR-oracle,"second stage, fold 1",50
+500,0.5,zero,0,DR-oracle,"second stage, fold 2",100
+500,0.5,zero,1,X,treated effects,20
+500,0.5,zero,1,X,control effects,20
+500,0.5,zero,1,DR,"second stage, fold 1",20
+500,0.5,zero,1,DR,"second stage, fold 2",100
+500,0.5,zero,1,DR-oracle,"second stage, fold 1",20
+500,0.5,zero,1,DR-oracle,"second stage, fold 2",100
+500,0.5,zero,2,X,treated effects,20
+500,0.5,zero,2,X,control effects,5
+500,0.5,zero,2,DR,"second stage, fold 1",100
+500,0.5,zero,2,DR,"second stage, fold 2",100
+500,0.5,zero,2,DR-oracle,"second stage, fold 1",100
+500,0.5,zero,2,DR-oracle,"second stage, fold 2",100
+500,0.5,simple,0,X,treated effects,20
+500,0.5,simple,0,X,control effects,20
+500,0.5,simple,0,DR,"second stage, fold 1",50
+500,0.5,simple,0,DR,"second stage, fold 2",20
+500,0.5,simple,0,DR-oracle,"second stage, fold 1",50
+500,0.5,simple,0,DR-oracle,"second stage, fold 2",20
+500,0.5,simple,1,X,treated effects,50
+500,0.5,simple,1,X,control effects,20
+500,0.5,simple,1,DR,"second stage, fold 1",50
+500,0.5,simple,1,DR,"second stage, fold 2",100
+500,0.5,simple,1,DR-oracle,"second stage, fold 1",20
+500,0.5,simple,1,DR-oracle,"second stage, fold 2",100
+500,0.5,simple,2,X,treated effects,5
+500,0.5,simple,2,X,control effects,20
+500,0.5,simple,2,DR,"second stage, fold 1",100
+500,0.5,simple,2,DR,"second stage, fold 2",50
+500,0.5,simple,2,DR-oracle,"second stage, fold 1",50
+500,0.5,simple,2,DR-oracle,"second stage, fold 2",50
+500,0.5,complex,0,X,treated effects,5
+500,0.5,complex,0,X,control effects,5
+500,0.5,complex,0,DR,"second stage, fold 1",50
+500,0.5,complex,0,DR,"second stage, fold 2",50
+500,0.5,complex,0,DR-oracle,"second stage, fold 1",50
+500,0.5,complex,0,DR-oracle,"second stage, fold 2",50
+500,0.5,complex,1,X,treated effects,20
+500,0.5,complex,1,X,control effects,5
+500,0.5,complex,1,DR,"second stage, fold 1",20
+500,0.5,complex,1,DR,"second stage, fold 2",20
+500,0.5,complex,1,DR-oracle,"second stage, fold 1",20
+500,0.5,complex,1,DR-oracle,"second stage, fold 2",50
+500,0.5,complex,2,X,treated effects,5
+500,0.5,complex,2,X,control effects,5
+500,0.5,complex,2,DR,"second stage, fold 1",50
+500,0.5,complex,2,DR,"second stage, fold 2",5
+500,0.5,complex,2,DR-oracle,"second stage, fold 1",1
+500,0.5,complex,2,DR-oracle,"second stage, fold 2",5
+2000,0.02,zero,0,X,treated effects,5
+2000,0.02,zero,0,X,control effects,20
+2000,0.02,zero,0,DR,"second stage, fold 1",100
+2000,0.02,zero,0,DR,"second stage, fold 2",500
+2000,0.02,zero,0,DR-oracle,"second stage, fold 1",500
+2000,0.02,zero,0,DR-oracle,"second stage, fold 2",500
+2000,0.02,zero,1,X,treated effects,5
+2000,0.02,zero,1,X,control effects,20
+2000,0.02,zero,1,DR,"second stage, fold 1",500
+2000,0.02,zero,1,DR,"second stage, fold 2",50
+2000,0.02,zero,1,DR-oracle,"second stage, fold 1",500
+2000,0.02,zero,1,DR-oracle,"second stage, fold 2",500
+2000,0.02,zero,2,X,treated effects,20
+2000,0.02,zero,2,X,control effects,20
+2000,0.02,zero,2,DR,"second stage, fold 1",500
+2000,0.02,zero,2,DR,"second stage, fold 2",500
+2000,0.02,zero,2,DR-oracle,"second stage, fold 1",500
+2000,0.02,zero,2,DR-oracle,"second stage, fold 2",500
+2000,0.02,simple,0,X,treated effects,5
+2000,0.02,simple,0,X,control effects,20
+2000,0.02,simple,0,DR,"second stage, fold 1",500
+2000,0.02,simple,0,DR,"second stage, fold 2",200
+2000,0.02,simple,0,DR-oracle,"second stage, fold 1",100
+2000,0.02,simple,0,DR-oracle,"second stage, fold 2",100
+2000,0.02,simple,1,X,treated effects,5
+2000,0.02,simple,1,X,control effects,20
+2000,0.02,simple,1,DR,"second stage, fold 1",500
+2000,0.02,simple,1,DR,"second stage, fold 2",200
+2000,0.02,simple,1,DR-oracle,"second stage, fold 1",500
+2000,0.02,simple,1,DR-oracle,"second stage, fold 2",200
+2000,0.02,simple,2,X,treated effects,5
+2000,0.02,simple,2,X,control effects,20
+2000,0.02,simple,2,DR,"second stage, fold 1",500
+2000,0.02,simple,2,DR,"second stage, fold 2",500
+2000,0.02,simple,2,DR-oracle,"second stage, fold 1",200
+2000,0.02,simple,2,DR-oracle,"second stage, fold 2",50
+2000,0.02,complex,0,X,treated effects,5
+2000,0.02,complex,0,X,control effects,20
+2000,0.02,complex,0,DR,"second stage, fold 1",100
+2000,0.02,complex,0,DR,"second stage, fold 2",5
+2000,0.02,complex,0,DR-oracle,"second stage, fold 1",100
+2000,0.02,complex,0,DR-oracle,"second stage, fold 2",50
+2000,0.02,complex,1,X,treated effects,5
+2000,0.02,complex,1,X,control effects,5
+2000,0.02,complex,1,DR,"second stage, fold 1",500
+2000,0.02,complex,1,DR,"second stage, fold 2",100
+2000,0.02,complex,1,DR-oracle,"second stage, fold 1",200
+2000,0.02,complex,1,DR-oracle,"second stage, fold 2",100
+2000,0.02,complex,2,X,treated effects,20
+2000,0.02,complex,2,X,control effects,20
+2000,0.02,complex,2,DR,"second stage, fold 1",100
+2000,0.02,complex,2,DR,"second stage, fold 2",500
+2000,0.02,complex,2,DR-oracle,"second stage, fold 1",50
+2000,0.02,complex,2,DR-oracle,"second stage, fold 2",500
+2000,0.05,zero,0,X,treated effects,20
+2000,0.05,zero,0,X,control effects,20
+2000,0.05,zero,0,DR,"second stage, fold 1",500
+2000,0.05,zero,0,DR,"second stage, fold 2",500
+2000,0.05,zero,0,DR-oracle,"second stage, fold 1",200
+2000,0.05,zero,0,DR-oracle,"second stage, fold 2",500
+2000,0.05,zero,1,X,treated effects,50
+2000,0.05,zero,1,X,control effects,20
+2000,0.05,zero,1,DR,"second stage, fold 1",500
+2000,0.05,zero,1,DR,"second stage, fold 2",500
+2000,0.05,zero,1,DR-oracle,"second stage, fold 1",500
+2000,0.05,zero,1,DR-oracle,"second stage, fold 2",500
+2000,0.05,zero,2,X,treated effects,1
+2000,0.05,zero,2,X,control effects,20
+2000,0.05,zero,2,DR,"second stage, fold 1",500
+2000,0.05,zero,2,DR,"second stage, fold 2",500
+2000,0.05,zero,2,DR-oracle,"second stage, fold 1",200
+2000,0.05,zero,2,DR-oracle,"second stage, fold 2",200
+2000,0.05,simple,0,X,treated effects,20
+2000,0.05,simple,0,X,control effects,20
+2000,0.05,simple,0,DR,"second stage, fold 1",100
+2000,0.05,simple,0,DR,"second stage, fold 2",200
+2000,0.05,simple,0,DR-oracle,"second stage, fold 1",100
+2000,0.05,simple,0,DR-oracle,"second stage, fold 2",200
+2000,0.05,simple,1,X,treated effects,5
+2000,0.05,simple,1,X,control effects,20
+2000,0.05,simple,1,DR,"second stage, fold 1",50
+2000,0.05,simple,1,DR,"second stage, fold 2",200
+2000,0.05,simple,1,DR-oracle,"second stage, fold 1",50
+2000,0.05,simple,1,DR-oracle,"second stage, fold 2",200
+2000,0.05,simple,2,X,treated effects,5
+2000,0.05,simple,2,X,control effects,20
+2000,0.05,simple,2,DR,"second stage, fold 1",100
+2000,0.05,simple,2,DR,"second stage, fold 2",200
+2000,0.05,simple,2,DR-oracle,"second stage, fold 1",100
+2000,0.05,simple,2,DR-oracle,"second stage, fold 2",200
+2000,0.05,complex,0,X,treated effects,20
+2000,0.05,complex,0,X,control effects,20
+2000,0.05,complex,0,DR,"second stage, fold 1",200
+2000,0.05,complex,0,DR,"second stage, fold 2",100
+2000,0.05,complex,0,DR-oracle,"second stage, fold 1",200
+2000,0.05,complex,0,DR-oracle,"second stage, fold 2",100
+2000,0.05,complex,1,X,treated effects,5
+2000,0.05,complex,1,X,control effects,20
+2000,0.05,complex,1,DR,"second stage, fold 1",50
+2000,0.05,complex,1,DR,"second stage, fold 2",50
+2000,0.05,complex,1,DR-oracle,"second stage, fold 1",50
+2000,0.05,complex,1,DR-oracle,"second stage, fold 2",100
+2000,0.05,complex,2,X,treated effects,1
+2000,0.05,complex,2,X,control effects,20
+2000,0.05,complex,2,DR,"second stage, fold 1",50
+2000,0.05,complex,2,DR,"second stage, fold 2",500
+2000,0.05,complex,2,DR-oracle,"second stage, fold 1",50
+2000,0.05,complex,2,DR-oracle,"second stage, fold 2",100
+2000,0.1,zero,0,X,treated effects,50
+2000,0.1,zero,0,X,control effects,20
+2000,0.1,zero,0,DR,"second stage, fold 1",200
+2000,0.1,zero,0,DR,"second stage, fold 2",200
+2000,0.1,zero,0,DR-oracle,"second stage, fold 1",100
+2000,0.1,zero,0,DR-oracle,"second stage, fold 2",500
+2000,0.1,zero,1,X,treated effects,50
+2000,0.1,zero,1,X,control effects,20
+2000,0.1,zero,1,DR,"second stage, fold 1",100
+2000,0.1,zero,1,DR,"second stage, fold 2",500
+2000,0.1,zero,1,DR-oracle,"second stage, fold 1",500
+2000,0.1,zero,1,DR-oracle,"second stage, fold 2",500
+2000,0.1,zero,2,X,treated effects,50
+2000,0.1,zero,2,X,control effects,20
+2000,0.1,zero,2,DR,"second stage, fold 1",500
+2000,0.1,zero,2,DR,"second stage, fold 2",500
+2000,0.1,zero,2,DR-oracle,"second stage, fold 1",500
+2000,0.1,zero,2,DR-oracle,"second stage, fold 2",500
+2000,0.1,simple,0,X,treated effects,20
+2000,0.1,simple,0,X,control effects,50
+2000,0.1,simple,0,DR,"second stage, fold 1",200
+2000,0.1,simple,0,DR,"second stage, fold 2",200
+2000,0.1,simple,0,DR-oracle,"second stage, fold 1",100
+2000,0.1,simple,0,DR-oracle,"second stage, fold 2",200
+2000,0.1,simple,1,X,treated effects,20
+2000,0.1,simple,1,X,control effects,50
+2000,0.1,simple,1,DR,"second stage, fold 1",200
+2000,0.1,simple,1,DR,"second stage, fold 2",200
+2000,0.1,simple,1,DR-oracle,"second stage, fold 1",200
+2000,0.1,simple,1,DR-oracle,"second stage, fold 2",200
+2000,0.1,simple,2,X,treated effects,20
+2000,0.1,simple,2,X,control effects,50
+2000,0.1,simple,2,DR,"second stage, fold 1",200
+2000,0.1,simple,2,DR,"second stage, fold 2",50
+2000,0.1,simple,2,DR-oracle,"second stage, fold 1",200
+2000,0.1,simple,2,DR-oracle,"second stage, fold 2",50
+2000,0.1,complex,0,X,treated effects,20
+2000,0.1,complex,0,X,control effects,20
+2000,0.1,complex,0,DR,"second stage, fold 1",100
+2000,0.1,complex,0,DR,"second stage, fold 2",100
+2000,0.1,complex,0,DR-oracle,"second stage, fold 1",100
+2000,0.1,complex,0,DR-oracle,"second stage, fold 2",100
+2000,0.1,complex,1,X,treated effects,20
+2000,0.1,complex,1,X,control effects,20
+2000,0.1,complex,1,DR,"second stage, fold 1",200
+2000,0.1,complex,1,DR,"second stage, fold 2",100
+2000,0.1,complex,1,DR-oracle,"second stage, fold 1",200
+2000,0.1,complex,1,DR-oracle,"second stage, fold 2",100
+2000,0.1,complex,2,X,treated effects,5
+2000,0.1,complex,2,X,control effects,5
+2000,0.1,complex,2,DR,"second stage, fold 1",200
+2000,0.1,complex,2,DR,"second stage, fold 2",20
+2000,0.1,complex,2,DR-oracle,"second stage, fold 1",200
+2000,0.1,complex,2,DR-oracle,"second stage, fold 2",20
+2000,0.25,zero,0,X,treated effects,200
+2000,0.25,zero,0,X,control effects,100
+2000,0.25,zero,0,DR,"second stage, fold 1",200
+2000,0.25,zero,0,DR,"second stage, fold 2",500
+2000,0.25,zero,0,DR-oracle,"second stage, fold 1",500
+2000,0.25,zero,0,DR-oracle,"second stage, fold 2",500
+2000,0.25,zero,1,X,treated effects,100
+2000,0.25,zero,1,X,control effects,50
+2000,0.25,zero,1,DR,"second stage, fold 1",200
+2000,0.25,zero,1,DR,"second stage, fold 2",500
+2000,0.25,zero,1,DR-oracle,"second stage, fold 1",200
+2000,0.25,zero,1,DR-oracle,"second stage, fold 2",500
+2000,0.25,zero,2,X,treated effects,200
+2000,0.25,zero,2,X,control effects,50
+2000,0.25,zero,2,DR,"second stage, fold 1",500
+2000,0.25,zero,2,DR,"second stage, fold 2",500
+2000,0.25,zero,2,DR-oracle,"second stage, fold 1",500
+2000,0.25,zero,2,DR-oracle,"second stage, fold 2",500
+2000,0.25,simple,0,X,treated effects,20
+2000,0.25,simple,0,X,control effects,20
+2000,0.25,simple,0,DR,"second stage, fold 1",100
+2000,0.25,simple,0,DR,"second stage, fold 2",200
+2000,0.25,simple,0,DR-oracle,"second stage, fold 1",100
+2000,0.25,simple,0,DR-oracle,"second stage, fold 2",100
+2000,0.25,simple,1,X,treated effects,50
+2000,0.25,simple,1,X,control effects,50
+2000,0.25,simple,1,DR,"second stage, fold 1",100
+2000,0.25,simple,1,DR,"second stage, fold 2",100
+2000,0.25,simple,1,DR-oracle,"second stage, fold 1",100
+2000,0.25,simple,1,DR-oracle,"second stage, fold 2",100
+2000,0.25,simple,2,X,treated effects,20
+2000,0.25,simple,2,X,control effects,50
+2000,0.25,simple,2,DR,"second stage, fold 1",100
+2000,0.25,simple,2,DR,"second stage, fold 2",50
+2000,0.25,simple,2,DR-oracle,"second stage, fold 1",100
+2000,0.25,simple,2,DR-oracle,"second stage, fold 2",100
+2000,0.25,complex,0,X,treated effects,5
+2000,0.25,complex,0,X,control effects,20
+2000,0.25,complex,0,DR,"second stage, fold 1",50
+2000,0.25,complex,0,DR,"second stage, fold 2",100
+2000,0.25,complex,0,DR-oracle,"second stage, fold 1",50
+2000,0.25,complex,0,DR-oracle,"second stage, fold 2",100
+2000,0.25,complex,1,X,treated effects,5
+2000,0.25,complex,1,X,control effects,20
+2000,0.25,complex,1,DR,"second stage, fold 1",50
+2000,0.25,complex,1,DR,"second stage, fold 2",20
+2000,0.25,complex,1,DR-oracle,"second stage, fold 1",50
+2000,0.25,complex,1,DR-oracle,"second stage, fold 2",20
+2000,0.25,complex,2,X,treated effects,5
+2000,0.25,complex,2,X,control effects,20
+2000,0.25,complex,2,DR,"second stage, fold 1",50
+2000,0.25,complex,2,DR,"second stage, fold 2",50
+2000,0.25,complex,2,DR-oracle,"second stage, fold 1",20
+2000,0.25,complex,2,DR-oracle,"second stage, fold 2",50
+2000,0.5,zero,0,X,treated effects,500
+2000,0.5,zero,0,X,control effects,200
+2000,0.5,zero,0,DR,"second stage, fold 1",500
+2000,0.5,zero,0,DR,"second stage, fold 2",500
+2000,0.5,zero,0,DR-oracle,"second stage, fold 1",500
+2000,0.5,zero,0,DR-oracle,"second stage, fold 2",500
+2000,0.5,zero,1,X,treated effects,100
+2000,0.5,zero,1,X,control effects,500
+2000,0.5,zero,1,DR,"second stage, fold 1",100
+2000,0.5,zero,1,DR,"second stage, fold 2",500
+2000,0.5,zero,1,DR-oracle,"second stage, fold 1",100
+2000,0.5,zero,1,DR-oracle,"second stage, fold 2",500
+2000,0.5,zero,2,X,treated effects,500
+2000,0.5,zero,2,X,control effects,100
+2000,0.5,zero,2,DR,"second stage, fold 1",100
+2000,0.5,zero,2,DR,"second stage, fold 2",500
+2000,0.5,zero,2,DR-oracle,"second stage, fold 1",100
+2000,0.5,zero,2,DR-oracle,"second stage, fold 2",500
+2000,0.5,simple,0,X,treated effects,20
+2000,0.5,simple,0,X,control effects,20
+2000,0.5,simple,0,DR,"second stage, fold 1",200
+2000,0.5,simple,0,DR,"second stage, fold 2",100
+2000,0.5,simple,0,DR-oracle,"second stage, fold 1",200
+2000,0.5,simple,0,DR-oracle,"second stage, fold 2",100
+2000,0.5,simple,1,X,treated effects,50
+2000,0.5,simple,1,X,control effects,50
+2000,0.5,simple,1,DR,"second stage, fold 1",100
+2000,0.5,simple,1,DR,"second stage, fold 2",100
+2000,0.5,simple,1,DR-oracle,"second stage, fold 1",100
+2000,0.5,simple,1,DR-oracle,"second stage, fold 2",100
+2000,0.5,simple,2,X,treated effects,20
+2000,0.5,simple,2,X,control effects,20
+2000,0.5,simple,2,DR,"second stage, fold 1",100
+2000,0.5,simple,2,DR,"second stage, fold 2",100
+2000,0.5,simple,2,DR-oracle,"second stage, fold 1",100
+2000,0.5,simple,2,DR-oracle,"second stage, fold 2",200
+2000,0.5,complex,0,X,treated effects,20
+2000,0.5,complex,0,X,control effects,20
+2000,0.5,complex,0,DR,"second stage, fold 1",50
+2000,0.5,complex,0,DR,"second stage, fold 2",50
+2000,0.5,complex,0,DR-oracle,"second stage, fold 1",20
+2000,0.5,complex,0,DR-oracle,"second stage, fold 2",20
+2000,0.5,complex,1,X,treated effects,20
+2000,0.5,complex,1,X,control effects,20
+2000,0.5,complex,1,DR,"second stage, fold 1",50
+2000,0.5,complex,1,DR,"second stage, fold 2",50
+2000,0.5,complex,1,DR-oracle,"second stage, fold 1",50
+2000,0.5,complex,1,DR-oracle,"second stage, fold 2",50
+2000,0.5,complex,2,X,treated effects,20
+2000,0.5,complex,2,X,control effects,5
+2000,0.5,complex,2,DR,"second stage, fold 1",50
+2000,0.5,complex,2,DR,"second stage, fold 2",20
+2000,0.5,complex,2,DR-oracle,"second stage, fold 1",50
+2000,0.5,complex,2,DR-oracle,"second stage, fold 2",20
+8000,0.02,zero,0,X,treated effects,50
+8000,0.02,zero,0,X,control effects,50
+8000,0.02,zero,0,DR,"second stage, fold 1",1000
+8000,0.02,zero,0,DR,"second stage, fold 2",200
+8000,0.02,zero,0,DR-oracle,"second stage, fold 1",1000
+8000,0.02,zero,0,DR-oracle,"second stage, fold 2",500
+8000,0.02,zero,1,X,treated effects,50
+8000,0.02,zero,1,X,control effects,50
+8000,0.02,zero,1,DR,"second stage, fold 1",1000
+8000,0.02,zero,1,DR,"second stage, fold 2",1000
+8000,0.02,zero,1,DR-oracle,"second stage, fold 1",1000
+8000,0.02,zero,1,DR-oracle,"second stage, fold 2",1000
+8000,0.02,zero,2,X,treated effects,20
+8000,0.02,zero,2,X,control effects,20
+8000,0.02,zero,2,DR,"second stage, fold 1",1000
+8000,0.02,zero,2,DR,"second stage, fold 2",500
+8000,0.02,zero,2,DR-oracle,"second stage, fold 1",1000
+8000,0.02,zero,2,DR-oracle,"second stage, fold 2",500
+8000,0.02,simple,0,X,treated effects,20
+8000,0.02,simple,0,X,control effects,50
+8000,0.02,simple,0,DR,"second stage, fold 1",500
+8000,0.02,simple,0,DR,"second stage, fold 2",500
+8000,0.02,simple,0,DR-oracle,"second stage, fold 1",500
+8000,0.02,simple,0,DR-oracle,"second stage, fold 2",500
+8000,0.02,simple,1,X,treated effects,20
+8000,0.02,simple,1,X,control effects,50
+8000,0.02,simple,1,DR,"second stage, fold 1",200
+8000,0.02,simple,1,DR,"second stage, fold 2",500
+8000,0.02,simple,1,DR-oracle,"second stage, fold 1",200
+8000,0.02,simple,1,DR-oracle,"second stage, fold 2",500
+8000,0.02,simple,2,X,treated effects,20
+8000,0.02,simple,2,X,control effects,20
+8000,0.02,simple,2,DR,"second stage, fold 1",500
+8000,0.02,simple,2,DR,"second stage, fold 2",500
+8000,0.02,simple,2,DR-oracle,"second stage, fold 1",500
+8000,0.02,simple,2,DR-oracle,"second stage, fold 2",500
+8000,0.02,complex,0,X,treated effects,5
+8000,0.02,complex,0,X,control effects,20
+8000,0.02,complex,0,DR,"second stage, fold 1",100
+8000,0.02,complex,0,DR,"second stage, fold 2",200
+8000,0.02,complex,0,DR-oracle,"second stage, fold 1",200
+8000,0.02,complex,0,DR-oracle,"second stage, fold 2",200
+8000,0.02,complex,1,X,treated effects,5
+8000,0.02,complex,1,X,control effects,20
+8000,0.02,complex,1,DR,"second stage, fold 1",500
+8000,0.02,complex,1,DR,"second stage, fold 2",500
+8000,0.02,complex,1,DR-oracle,"second stage, fold 1",200
+8000,0.02,complex,1,DR-oracle,"second stage, fold 2",500
+8000,0.02,complex,2,X,treated effects,5
+8000,0.02,complex,2,X,control effects,20
+8000,0.02,complex,2,DR,"second stage, fold 1",200
+8000,0.02,complex,2,DR,"second stage, fold 2",500
+8000,0.02,complex,2,DR-oracle,"second stage, fold 1",200
+8000,0.02,complex,2,DR-oracle,"second stage, fold 2",500
+8000,0.05,zero,0,X,treated effects,20
+8000,0.05,zero,0,X,control effects,50
+8000,0.05,zero,0,DR,"second stage, fold 1",1000
+8000,0.05,zero,0,DR,"second stage, fold 2",1000
+8000,0.05,zero,0,DR-oracle,"second stage, fold 1",1000
+8000,0.05,zero,0,DR-oracle,"second stage, fold 2",1000
+8000,0.05,zero,1,X,treated effects,50
+8000,0.05,zero,1,X,control effects,50
+8000,0.05,zero,1,DR,"second stage, fold 1",1000
+8000,0.05,zero,1,DR,"second stage, fold 2",1000
+8000,0.05,zero,1,DR-oracle,"second stage, fold 1",500
+8000,0.05,zero,1,DR-oracle,"second stage, fold 2",1000
+8000,0.05,zero,2,X,treated effects,100
+8000,0.05,zero,2,X,control effects,50
+8000,0.05,zero,2,DR,"second stage, fold 1",1000
+8000,0.05,zero,2,DR,"second stage, fold 2",1000
+8000,0.05,zero,2,DR-oracle,"second stage, fold 1",1000
+8000,0.05,zero,2,DR-oracle,"second stage, fold 2",1000
+8000,0.05,simple,0,X,treated effects,20
+8000,0.05,simple,0,X,control effects,20
+8000,0.05,simple,0,DR,"second stage, fold 1",500
+8000,0.05,simple,0,DR,"second stage, fold 2",500
+8000,0.05,simple,0,DR-oracle,"second stage, fold 1",500
+8000,0.05,simple,0,DR-oracle,"second stage, fold 2",500
+8000,0.05,simple,1,X,treated effects,20
+8000,0.05,simple,1,X,control effects,20
+8000,0.05,simple,1,DR,"second stage, fold 1",500
+8000,0.05,simple,1,DR,"second stage, fold 2",200
+8000,0.05,simple,1,DR-oracle,"second stage, fold 1",500
+8000,0.05,simple,1,DR-oracle,"second stage, fold 2",200
+8000,0.05,simple,2,X,treated effects,50
+8000,0.05,simple,2,X,control effects,20
+8000,0.05,simple,2,DR,"second stage, fold 1",200
+8000,0.05,simple,2,DR,"second stage, fold 2",500
+8000,0.05,simple,2,DR-oracle,"second stage, fold 1",200
+8000,0.05,simple,2,DR-oracle,"second stage, fold 2",500
+8000,0.05,complex,0,X,treated effects,5
+8000,0.05,complex,0,X,control effects,20
+8000,0.05,complex,0,DR,"second stage, fold 1",500
+8000,0.05,complex,0,DR,"second stage, fold 2",200
+8000,0.05,complex,0,DR-oracle,"second stage, fold 1",500
+8000,0.05,complex,0,DR-oracle,"second stage, fold 2",100
+8000,0.05,complex,1,X,treated effects,5
+8000,0.05,complex,1,X,control effects,20
+8000,0.05,complex,1,DR,"second stage, fold 1",200
+8000,0.05,complex,1,DR,"second stage, fold 2",500
+8000,0.05,complex,1,DR-oracle,"second stage, fold 1",100
+8000,0.05,complex,1,DR-oracle,"second stage, fold 2",200
+8000,0.05,complex,2,X,treated effects,20
+8000,0.05,complex,2,X,control effects,20
+8000,0.05,complex,2,DR,"second stage, fold 1",200
+8000,0.05,complex,2,DR,"second stage, fold 2",200
+8000,0.05,complex,2,DR-oracle,"second stage, fold 1",200
+8000,0.05,complex,2,DR-oracle,"second stage, fold 2",100
+8000,0.1,zero,0,X,treated effects,200
+8000,0.1,zero,0,X,control effects,100
+8000,0.1,zero,0,DR,"second stage, fold 1",1000
+8000,0.1,zero,0,DR,"second stage, fold 2",500
+8000,0.1,zero,0,DR-oracle,"second stage, fold 1",1000
+8000,0.1,zero,0,DR-oracle,"second stage, fold 2",500
+8000,0.1,zero,1,X,treated effects,200
+8000,0.1,zero,1,X,control effects,200
+8000,0.1,zero,1,DR,"second stage, fold 1",1000
+8000,0.1,zero,1,DR,"second stage, fold 2",1000
+8000,0.1,zero,1,DR-oracle,"second stage, fold 1",1000
+8000,0.1,zero,1,DR-oracle,"second stage, fold 2",1000
+8000,0.1,zero,2,X,treated effects,200
+8000,0.1,zero,2,X,control effects,50
+8000,0.1,zero,2,DR,"second stage, fold 1",1000
+8000,0.1,zero,2,DR,"second stage, fold 2",1000
+8000,0.1,zero,2,DR-oracle,"second stage, fold 1",1000
+8000,0.1,zero,2,DR-oracle,"second stage, fold 2",1000
+8000,0.1,simple,0,X,treated effects,50
+8000,0.1,simple,0,X,control effects,50
+8000,0.1,simple,0,DR,"second stage, fold 1",200
+8000,0.1,simple,0,DR,"second stage, fold 2",200
+8000,0.1,simple,0,DR-oracle,"second stage, fold 1",200
+8000,0.1,simple,0,DR-oracle,"second stage, fold 2",200
+8000,0.1,simple,1,X,treated effects,50
+8000,0.1,simple,1,X,control effects,50
+8000,0.1,simple,1,DR,"second stage, fold 1",500
+8000,0.1,simple,1,DR,"second stage, fold 2",500
+8000,0.1,simple,1,DR-oracle,"second stage, fold 1",500
+8000,0.1,simple,1,DR-oracle,"second stage, fold 2",500
+8000,0.1,simple,2,X,treated effects,50
+8000,0.1,simple,2,X,control effects,50
+8000,0.1,simple,2,DR,"second stage, fold 1",500
+8000,0.1,simple,2,DR,"second stage, fold 2",200
+8000,0.1,simple,2,DR-oracle,"second stage, fold 1",500
+8000,0.1,simple,2,DR-oracle,"second stage, fold 2",200
+8000,0.1,complex,0,X,treated effects,20
+8000,0.1,complex,0,X,control effects,20
+8000,0.1,complex,0,DR,"second stage, fold 1",200
+8000,0.1,complex,0,DR,"second stage, fold 2",200
+8000,0.1,complex,0,DR-oracle,"second stage, fold 1",100
+8000,0.1,complex,0,DR-oracle,"second stage, fold 2",100
+8000,0.1,complex,1,X,treated effects,5
+8000,0.1,complex,1,X,control effects,20
+8000,0.1,complex,1,DR,"second stage, fold 1",100
+8000,0.1,complex,1,DR,"second stage, fold 2",200
+8000,0.1,complex,1,DR-oracle,"second stage, fold 1",100
+8000,0.1,complex,1,DR-oracle,"second stage, fold 2",200
+8000,0.1,complex,2,X,treated effects,5
+8000,0.1,complex,2,X,control effects,20
+8000,0.1,complex,2,DR,"second stage, fold 1",100
+8000,0.1,complex,2,DR,"second stage, fold 2",100
+8000,0.1,complex,2,DR-oracle,"second stage, fold 1",100
+8000,0.1,complex,2,DR-oracle,"second stage, fold 2",100
+8000,0.25,zero,0,X,treated effects,500
+8000,0.25,zero,0,X,control effects,200
+8000,0.25,zero,0,DR,"second stage, fold 1",1000
+8000,0.25,zero,0,DR,"second stage, fold 2",1000
+8000,0.25,zero,0,DR-oracle,"second stage, fold 1",1000
+8000,0.25,zero,0,DR-oracle,"second stage, fold 2",1000
+8000,0.25,zero,1,X,treated effects,200
+8000,0.25,zero,1,X,control effects,100
+8000,0.25,zero,1,DR,"second stage, fold 1",1000
+8000,0.25,zero,1,DR,"second stage, fold 2",1000
+8000,0.25,zero,1,DR-oracle,"second stage, fold 1",1000
+8000,0.25,zero,1,DR-oracle,"second stage, fold 2",1000
+8000,0.25,zero,2,X,treated effects,500
+8000,0.25,zero,2,X,control effects,100
+8000,0.25,zero,2,DR,"second stage, fold 1",1000
+8000,0.25,zero,2,DR,"second stage, fold 2",1000
+8000,0.25,zero,2,DR-oracle,"second stage, fold 1",1000
+8000,0.25,zero,2,DR-oracle,"second stage, fold 2",1000
+8000,0.25,simple,0,X,treated effects,100
+8000,0.25,simple,0,X,control effects,50
+8000,0.25,simple,0,DR,"second stage, fold 1",200
+8000,0.25,simple,0,DR,"second stage, fold 2",200
+8000,0.25,simple,0,DR-oracle,"second stage, fold 1",200
+8000,0.25,simple,0,DR-oracle,"second stage, fold 2",200
+8000,0.25,simple,1,X,treated effects,100
+8000,0.25,simple,1,X,control effects,50
+8000,0.25,simple,1,DR,"second stage, fold 1",200
+8000,0.25,simple,1,DR,"second stage, fold 2",200
+8000,0.25,simple,1,DR-oracle,"second stage, fold 1",500
+8000,0.25,simple,1,DR-oracle,"second stage, fold 2",200
+8000,0.25,simple,2,X,treated effects,20
+8000,0.25,simple,2,X,control effects,50
+8000,0.25,simple,2,DR,"second stage, fold 1",200
+8000,0.25,simple,2,DR,"second stage, fold 2",200
+8000,0.25,simple,2,DR-oracle,"second stage, fold 1",200
+8000,0.25,simple,2,DR-oracle,"second stage, fold 2",200
+8000,0.25,complex,0,X,treated effects,20
+8000,0.25,complex,0,X,control effects,20
+8000,0.25,complex,0,DR,"second stage, fold 1",100
+8000,0.25,complex,0,DR,"second stage, fold 2",100
+8000,0.25,complex,0,DR-oracle,"second stage, fold 1",100
+8000,0.25,complex,0,DR-oracle,"second stage, fold 2",100
+8000,0.25,complex,1,X,treated effects,20
+8000,0.25,complex,1,X,control effects,20
+8000,0.25,complex,1,DR,"second stage, fold 1",50
+8000,0.25,complex,1,DR,"second stage, fold 2",100
+8000,0.25,complex,1,DR-oracle,"second stage, fold 1",50
+8000,0.25,complex,1,DR-oracle,"second stage, fold 2",100
+8000,0.25,complex,2,X,treated effects,20
+8000,0.25,complex,2,X,control effects,20
+8000,0.25,complex,2,DR,"second stage, fold 1",50
+8000,0.25,complex,2,DR,"second stage, fold 2",50
+8000,0.25,complex,2,DR-oracle,"second stage, fold 1",50
+8000,0.25,complex,2,DR-oracle,"second stage, fold 2",100
+8000,0.5,zero,0,X,treated effects,500
+8000,0.5,zero,0,X,control effects,50
+8000,0.5,zero,0,DR,"second stage, fold 1",1000
+8000,0.5,zero,0,DR,"second stage, fold 2",1000
+8000,0.5,zero,0,DR-oracle,"second stage, fold 1",1000
+8000,0.5,zero,0,DR-oracle,"second stage, fold 2",1000
+8000,0.5,zero,1,X,treated effects,200
+8000,0.5,zero,1,X,control effects,200
+8000,0.5,zero,1,DR,"second stage, fold 1",1000
+8000,0.5,zero,1,DR,"second stage, fold 2",1000
+8000,0.5,zero,1,DR-oracle,"second stage, fold 1",1000
+8000,0.5,zero,1,DR-oracle,"second stage, fold 2",1000
+8000,0.5,zero,2,X,treated effects,200
+8000,0.5,zero,2,X,control effects,200
+8000,0.5,zero,2,DR,"second stage, fold 1",1000
+8000,0.5,zero,2,DR,"second stage, fold 2",1000
+8000,0.5,zero,2,DR-oracle,"second stage, fold 1",1000
+8000,0.5,zero,2,DR-oracle,"second stage, fold 2",1000
+8000,0.5,simple,0,X,treated effects,100
+8000,0.5,simple,0,X,control effects,100
+8000,0.5,simple,0,DR,"second stage, fold 1",200
+8000,0.5,simple,0,DR,"second stage, fold 2",200
+8000,0.5,simple,0,DR-oracle,"second stage, fold 1",200
+8000,0.5,simple,0,DR-oracle,"second stage, fold 2",200
+8000,0.5,simple,1,X,treated effects,50
+8000,0.5,simple,1,X,control effects,100
+8000,0.5,simple,1,DR,"second stage, fold 1",200
+8000,0.5,simple,1,DR,"second stage, fold 2",200
+8000,0.5,simple,1,DR-oracle,"second stage, fold 1",200
+8000,0.5,simple,1,DR-oracle,"second stage, fold 2",200
+8000,0.5,simple,2,X,treated effects,100
+8000,0.5,simple,2,X,control effects,100
+8000,0.5,simple,2,DR,"second stage, fold 1",200
+8000,0.5,simple,2,DR,"second stage, fold 2",200
+8000,0.5,simple,2,DR-oracle,"second stage, fold 1",200
+8000,0.5,simple,2,DR-oracle,"second stage, fold 2",200
+8000,0.5,complex,0,X,treated effects,20
+8000,0.5,complex,0,X,control effects,50
+8000,0.5,complex,0,DR,"second stage, fold 1",50
+8000,0.5,complex,0,DR,"second stage, fold 2",100
+8000,0.5,complex,0,DR-oracle,"second stage, fold 1",50
+8000,0.5,complex,0,DR-oracle,"second stage, fold 2",100
+8000,0.5,complex,1,X,treated effects,20
+8000,0.5,complex,1,X,control effects,20
+8000,0.5,complex,1,DR,"second stage, fold 1",100
+8000,0.5,complex,1,DR,"second stage, fold 2",100
+8000,0.5,complex,1,DR-oracle,"second stage, fold 1",100
+8000,0.5,complex,1,DR-oracle,"second stage, fold 2",100
+8000,0.5,complex,2,X,treated effects,20
+8000,0.5,complex,2,X,control effects,50
+8000,0.5,complex,2,DR,"second stage, fold 1",100
+8000,0.5,complex,2,DR,"second stage, fold 2",50
+8000,0.5,complex,2,DR-oracle,"second stage, fold 1",100
+8000,0.5,complex,2,DR-oracle,"second stage, fold 2",50

@@ -70,8 +70,8 @@ def tuned_random_forest(
     ----------
     leaf_grid : sequence of int, default LEAF_GRID
         Candidate values for ``min_samples_leaf``. The grid reaches 1,000
-        because a pseudo-outcome regression at small treated shares needs
-        far larger leaves than an outcome regression;
+        because the DR-learner's noisy pseudo-outcome regression needs far
+        larger leaves than the X-learner's effect regressions;
         ``scripts/check_tuning.py`` records which values are chosen.
     cv : int, default 3
         Number of cross-validation folds.
