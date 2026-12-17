@@ -2,7 +2,7 @@
 title: "When does the DR-learner pay off against the X-learner?"
 subtitle: "Heterogeneous treatment effects in unbalanced randomized experiments"
 author: "Gasya Koç"
-date: 2026-12-11
+date: 2026-12-17
 date-format: "D MMMM YYYY"
 format:
   typst:
@@ -124,3 +124,21 @@ With forests, the DR-learner's guarantee pays off only if its second stage may s
 
 ::: {#refs}
 :::
+
+{{< pagebreak >}}
+
+```{=typst}
+#set text(size: 10pt)
+#set par(spacing: 1.2em)
+```
+
+# Statement of Authorship and AI Use {.unnumbered}
+
+I hereby confirm that I did not violate good academic conduct and certify that this assignment is my own work. All ideas and language of other authors are acknowledged in the text. All references and verbatim extracts are properly quoted, and all other sources of information are specifically and clearly designated. I declare that I used AI tools in accordance with the course syllabus:
+
+(b1) I did use the following tools: Claude Opus 5.5 (Anthropic), used through Claude Code.
+
+(b2) I had AI tools write the code, which I checked, and draft the text of the paper and the README, checking each draft line by line. I also used them to help plan and organize the content, improve the English, and polish the wording. I am responsible for all of the content, including any factual errors.
+
+Signed: Gasya Koç\
+Date: 17 December 2026
