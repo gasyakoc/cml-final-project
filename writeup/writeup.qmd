@@ -1,0 +1,126 @@
+---
+title: "When does the DR-learner pay off against the X-learner?"
+subtitle: "Heterogeneous treatment effects in unbalanced randomized experiments"
+author: "Gasya Koç"
+date: 2026-12-11
+date-format: "D MMMM YYYY"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 1.8cm
+    fontsize: 10pt
+    section-numbering: "1.1"
+    citeproc: true
+    include-in-header:
+      text: |
+        #set figure(placement: auto)
+        #show figure.caption: set align(start)
+        #show table.cell: set par(justify: false)
+        #show table.cell: set text(size: 8.5pt)
+        #set table(inset: (x: 4pt, y: 3.5pt))
+bibliography: references.bib
+---
+
+# Question
+
+A randomized experiment gives us the average effect almost for free. The harder question is *for whom* the treatment works, that is, the conditional average treatment effect (CATE). Two estimators answer this question in different ways. The X-learner of @kunzel2019metalearners combines outcome models, and it was designed for experiments in which one arm is much smaller than the other. The DR-learner of @kennedy2020optimal instead regresses a doubly robust pseudo-outcome. When the assignment probability is known, this pseudo-outcome is unbiased for the CATE however poor the outcome models are. The guarantee has a price. The pseudo-outcome divides each residual by the share of units treated, so its noise grows as that share shrinks, and this is exactly the setting the X-learner was built for. Kennedy's simulations do compare the two learners, but only when there is no effect at all, with an estimated propensity score and with half of the units treated overall. This project therefore asks:
+
+> In a randomized experiment, when does the DR-learner's guarantee pay off against the X-learner, and can a practitioner who never observes the true effect tell from the data which one to trust?
+
+My Session 5 demonstration compared the S-, T- and X-learners in one setting with an untuned random forest. This project builds on it: it adds the DR-learner and oracle versions of both learners, varies the treated share and the sample size, tunes the base learner, checks a smooth one, and tests three data-driven ways of choosing between estimators.
+
+# Foundations
+
+**Setting.** Each of $n$ units has covariates $X_i \in [0,1]^5$, a treatment $W_i \in \{0,1\}$ and potential outcomes $Y_i(0), Y_i(1)$, of which we observe $Y_i = Y_i(W_i)$. We write $\mu_w(x) = E[Y(w) \mid X = x]$ and $\tau(x) = \mu_1(x) - \mu_0(x)$. Assignment is completely randomized with $\text{round}(en)$ treated units, so the propensity score is the known constant $e$. Because we never observe $\tau_i = Y_i(1) - Y_i(0)$ [@holland1986statistics], estimating $\tau$ is a regression without a label. The learners differ in how they deal with this missing label: the S- and T-learners take the difference of outcome models, while the X- and DR-learners construct a stand-in for $\tau_i$ and regress it on $X$.
+
+**Combining outcome models.** The S-learner fits one model of $Y$ on $(X, W)$ and reports the difference between its predictions at $W = 1$ and $W = 0$. The T-learner fits $\hat\mu_0$ and $\hat\mu_1$ separately on the two arms and reports their difference. The X-learner [@kunzel2019metalearners] goes one step further. It imputes an effect for every unit with the other arm's model, $\tilde D^1_i = Y_i - \hat\mu_0(X_i)$ for treated and $\tilde D^0_i = \hat\mu_1(X_i) - Y_i$ for control units, regresses each set on $X$ to obtain $\hat\tau_1$ and $\hat\tau_0$, and reports $\hat\tau_X = e\,\hat\tau_0 + (1-e)\,\hat\tau_1$. When few units are treated, most of the weight goes to $\hat\tau_1$. Its imputations lean on the large control arm, so the scarce treated arm only has to support a regression for $\tau$, which is often simpler than $\mu_1$. The weak point is that any error in $\hat\mu_0$ or $\hat\mu_1$ passes straight into the imputed effects.
+
+**Regressing a pseudo-outcome.** The DR-learner [@kennedy2020optimal, Algorithm 1] takes a different route. It regresses on $X$ an estimate of
+$$
+\varphi_i = \frac{W_i - e}{e(1-e)}\big(Y_i - \mu_{W_i}(X_i)\big) + \mu_1(X_i) - \mu_0(X_i),
+$$
+the augmented inverse-probability-weighted score, whose double robustness @bang2005doubly discuss, applied unit by unit. With $e$ known, $E[\varphi \mid X] = \tau(X)$ whatever outcome models are plugged in, because their errors cancel in expectation. The outcome models are fitted on one half of the sample and the pseudo-outcome regression on the other half; the halves then swap and the two fits are averaged (cross-fitting). Kennedy's error bound (his Theorem 2) has a bias term that is a product of propensity-score and outcome-model errors. With $e$ known this term vanishes, which means the DR-learner should asymptotically match an *oracle* that regresses the true $\varphi$.
+
+**The price of the guarantee.** Even with the true outcome models, $\varphi - \tau$ carries the outcome noise reweighted by $1/e$ or $1/(1-e)$. With unit-variance noise, $\operatorname{Var}(\varphi - \tau \mid X) = 1/\{e(1-e)\}$, which is 21 at $e = 0.05$ and 4 at $e = 0.5$. The X-learner's imputed effects carry the noise of a single outcome, but its main regression, $\hat\tau_1$, rests on only $en$ treated units. If we compare the two learners with true outcome models and the same linear smoother, the DR-learner's variance relative to the X-learner's is $1/\{(1-e)^3 + e^3\}$: 4 at $e = 0.5$ but only 1.06 at $e = 0.02$. The pure noise penalty is therefore largest in *balanced* experiments, not in unbalanced ones. With estimated outcome models, however, a second cost appears, and this one does grow as $e$ shrinks. An error $\delta_1(x)$ in $\hat\mu_1$ enters $\hat\varphi$ as $\delta_1(X)(1 - W/e)$, which has mean zero but variance $\delta_1^2 (1-e)/e$, 49 times $\delta_1^2$ at $e = 0.02$. Under cross-fitting, $\hat\mu_1$ is also fitted on half of an already small arm. The X-learner, in contrast, gives the treated-arm model weight $e$. Which of these costs dominates is a finite-sample question.
+
+**Choosing without the truth.** In practice $\tau$ is not observed, so we also need a way to choose between learners without it. Given a validation sample and outcome models fitted elsewhere, three criteria do this. The *DR loss*, the mean of $(\hat\varphi_i - \hat\tau(X_i))^2$, has expectation equal to the mean squared error (MSE) of $\hat\tau$ plus a constant shared by all candidates. The *R loss* of @nie2021quasi, the mean of $\{Y_i - \hat m(X_i) - (W_i - e)\hat\tau(X_i)\}^2$ with $m(x) = E[Y \mid X = x]$, has expectation $e(1-e)$ times the MSE plus a constant. Both losses therefore rank candidates without bias; they differ only in how noisy they are. The *best linear predictor* (BLP) criterion $\Lambda = \beta_2^2 \operatorname{Var}(S)$ of @chernozhukov2025fisher, where $\beta_2$ is the slope of the best linear predictor of the CATE given a candidate's estimate $S$, works differently. In the population it equals $\operatorname{Corr}(\tau, S)^2 \operatorname{Var}(\tau)$, so it rewards estimates that are linearly correlated with the CATE, whatever their scale. It is zero for every candidate when the effect does not vary; to test for heterogeneity, the authors use $\beta_2 = 0$ instead.
+
+# Design
+
+We report the simulation in the ADEMP structure (aims, data-generating mechanisms, estimands, methods, performance measures) of @morris2019using.
+
+**Data.** Covariates are drawn as $X \sim U[0,1]^5$, with $Y(0) = \mu_0(X) + \varepsilon_0$, $Y(1) = \mu_0(X) + \tau(X) + \varepsilon_1$ and independent standard normal noise. The control surface is the demonstration's, $\mu_0(x) = 2\sin(\pi x_1) + 1.5x_2^2 + x_1x_2 - 0.5x_3$. We use three CATEs: none ($\tau = 0$), simple ($\tau = 1 + 2x_1$) and complex ($\tau = 1.5\sin(\pi x_2) + 2x_3^2 + x_1x_4$). The treated share is $e \in \{2, 5, 10, 25, 50\}\%$ and $n \in \{500, 2000, 8000\}$, which gives 45 scenarios.
+
+**Estimators.** We compare the S-, T-, X- and DR-learners; the DR-learner uses the known $e$ and two-fold cross-fitting, with folds stratified on $W$. Two infeasible *oracles* are identical to their feasible versions except that they use the true outcome models: the DR oracle, with the same folds and second stage, and, in the spline check, the X oracle. Every regression, in every stage, uses the same base learner. This is either a random forest with 100 trees and minimum leaf size 5 (*fixed*, as in the demonstration), or the same forest with the leaf size chosen from $\{1, 5, 20, 50, 100, 200, 500, 1000\}$ by three-fold cross-validation on that regression's own observable target (*tuned*). Tuning never uses $\tau$ or test data. As a robustness check at $n = 2000$, all learners also run on additive cubic splines (six knots per covariate, ridge penalty chosen by cross-validation). This is a smooth learner of the kind Kennedy uses, and it cannot represent the interactions in $\mu_0$ and in the complex $\tau$.
+
+**Performance and replication.** We measure accuracy by $\text{RMSE}(\hat\tau) = \{E_X[(\hat\tau(X) - \tau(X))^2]\}^{1/2}$ on an independent test sample of 5,000 units. Each scenario is replicated 100 times, and within a replication all learners see the same training and test draws. DR–X comparisons use the geometric mean of the paired ratio $\text{RMSE}_\text{DR} / \text{RMSE}_\text{X}$, with intervals of $\pm 2$ Monte Carlo standard errors of the mean log ratio, transformed back. Other intervals are $\pm 2$ Monte Carlo standard errors of the mean.
+
+**Selection.** For the selection study we use $n = 2000$ and the tuned forest, and we split each training draw 70/30, stratified on $W$. The candidates (S, T, X, DR) and the criteria's outcome models are fitted on the 70% part. The criteria are then evaluated on the 30% part, and each picks one candidate. *Regret* is the chosen candidate's test RMSE minus that of the best candidate in the same replication.
+
+The core of the DR-learner is four lines (`src/cate_sim/learners.py`):
+
+```python
+def dr_pseudo_outcome(W, Y, mu0_hat, mu1_hat, propensity):
+    mu_observed_arm = np.where(W == 1, mu1_hat, mu0_hat)
+    weight = (W - propensity) / (propensity * (1.0 - propensity))
+    return weight * (Y - mu_observed_arm) + mu1_hat - mu0_hat
+```
+
+# Results
+
+## Where the DR-learner catches up
+
+![**With a tuned forest the DR-learner gains on the X-learner as the treated share and the sample size grow: at $n = 8{,}000$ and 5% or more treated it is at least as accurate.** Paired RMSE ratio DR / X, geometric mean over 100 replications, bars $\pm 2$ Monte Carlo SE. Below 1 the DR-learner is more accurate.](../figures/fig1_crossover.svg){#fig-crossover}
+
+{{< include ../figures/table_ratio_n2000.md >}}
+
+: **At $n = 2000$ the DR-learner wins only with a tuned or smooth second stage, and with an effect only once.** Paired RMSE ratio DR / X at $n = 2000$ (100 replications) by base learner, CATE and treated share. Bold: the $\pm 2$ Monte Carlo SE interval, computed on the log scale, lies below 1 (DR more accurate); †: it contains 1; unmarked: it lies above 1 (X more accurate). {#tbl-ratio}
+
+With the demonstration's fixed forest, the DR-learner loses in all 45 scenarios. When $n = 2000$ it loses by a factor of 1.3–1.4 at $e = 50\%$ and 2.8–4.5 at $e = 2\%$ (@tbl-ratio), and it is more accurate in only 1 of 4,500 paired replications. Tuning the leaf size changes this picture (@fig-crossover). The tuned DR-learner is significantly more accurate in 12 of the 45 scenarios, ties in 13 and loses in 20, and its ratio falls as either the treated share or the sample size grows. The two ends of the grid show this clearly. At 2% treated the X-learner wins in 8 of 9 scenarios (ratio 1.06–1.61), and at $n = 500$ with an effect it wins in 9 of 10 (1.06–1.31). At $n = 8{,}000$ with at least 5% treated, on the other hand, the DR-learner is at least as accurate in all 12 scenarios. When there is an effect, the stakes are not symmetric: where the DR-learner wins it gains at most 11%, but where it loses it loses up to 31%. Its large gains, 32–59% at $e \ge 25\%$, come only when there is no effect, and there both learners trail the S-learner, which correctly estimates almost nothing. The spline check gives a similar picture: with an effect the two learners are within 12% of each other, and with no effect and $e \ge 10\%$ the DR-learner's error is 19–57% lower.
+
+## Why: smoothing, outcome models, and what the X-learner inherits
+
+![**With a fixed forest the DR-learner loses even with the true outcome models; with a tuned forest the true-model DR-learner matches the X-learner, and what remains at small treated shares is the cost of estimating the outcome models.** RMSE at $n = 2000$ with the simple effect; mean over 100 replications, bars $\pm 2$ Monte Carlo SE. Dashed: the DR-learner given the true outcome models.](../figures/fig2_mechanism.svg){#fig-mechanism}
+
+The oracles let us split each learner's error into two parts: the part due to estimating the outcome models, and the part that remains without it (@fig-mechanism). With the fixed forest, even the DR oracle is 1.1–6.3 times less accurate than the X-learner. This tells us that the problem lies in the second stage: leaves of five units cannot average away pseudo-outcome noise of variance $1/\{e(1-e)\}$. When the pseudo-outcome regression was tuned on its own cross-validated error, it chose leaves of 100 units or more in 76% of fits, whereas the X-learner's effect regressions did so in 13% (median 100–500 against 5–50, growing with $n$; `scripts/check_tuning.py`). The variance comparison in Section 2 assumes one smoother for both learners, but tuning gives the noisier target more smoothing. The largest leaf, 1,000, was chosen only with no effect at $n = 8{,}000$. There the ideal fit is a constant, so a larger grid could only help the DR-learner. With this smoothing, the oracle's RMSE at $e = 50\%$ falls from 0.36 to 0.16, below the X-learner's 0.18. With an effect, the tuned DR oracle is significantly more accurate than the X-learner in 19 of 30 scenarios and less accurate in only 2. What holds the feasible DR-learner back at small treated shares is therefore the cost of estimating the outcome models, which is the gap between the solid and dashed lines. With an effect, this cost is a factor of 1.12–1.65 at $e = 2\%$ but only 1.01–1.04 at $e = 50\%$. At $e = 2\%$ it also falls with the sample size, from 1.32–1.65 at $n = 500$ to 1.12–1.18 at $n = 8{,}000$. This is consistent with Kennedy's result that, with known $e$, the DR-learner approaches the oracle, and it explains why the crossover moves toward smaller treated shares as data accumulate.
+
+The spline check shows the guarantee at work. The additive spline cannot represent the $x_1x_2$ term in $\mu_0$, and the X-learner passes this error into its imputed effects. With no effect and $e = 50\%$, its RMSE is 0.112, against 0.026 for the X oracle. The DR-learner behaves differently. Its pseudo-outcome is unbiased whatever the outcome models, and the penalised second stage, faced with nothing but noise, returns an almost flat estimate (RMSE 0.052). When there is an effect, the X-learner inherits a similar error (0.202 against 0.114 for the X oracle; simple effect, $e = 50\%$). This time, however, the DR-learner pays about as much in pseudo-outcome noise (0.205), so the two tie.
+
+## Choosing from the data
+
+![**The DR and R losses recognise when there is no effect; with an effect and 10% or fewer treated, no criterion beats always using the X-learner.** Regret: the chosen learner's test RMSE minus the best candidate's in the same replication, with the DR loss, the R loss and BLP $\Lambda$ evaluated on a 30% validation split; $n = 2000$, tuned forest; mean over 100 replications, bars $\pm 2$ Monte Carlo SE.](../figures/fig3_selection.svg){#fig-selection}
+
+When there is no effect, the best candidate is the S-learner in 98–100% of replications. The DR and R losses pick it in 42–65% of them, and their regret is 26–76% below that of always using the X-learner at every treated share (@fig-selection). BLP $\Lambda$ picks the S-learner in at most 32% of replications and does worse than always-X at four of five shares. The reason is that a nearly constant estimate has almost no variance and hence a small $\Lambda$. With an effect the picture changes. The X-learner is the best candidate in 41–72% of replications and the DR-learner in most of the rest, yet always using the X-learner costs only 0.008–0.039 in regret. At $e \le 5\%$ the losses do significantly worse than this in 7 of 8 comparisons (regret 0.051–0.123). This is not surprising, because at $e = 2\%$ the validation sample holds only 12 treated units. At $e = 10\%$ neither loss differs significantly from always-X, and from $e = 25\%$ on, both beat it with the simple effect and stay within 0.012 of it with the complex one. $\Lambda$ never beats always-X. Finally, the two losses agree on 68–72% of choices at $e = 2\%$ and on all of them at $e = 50\%$, where the R loss is exactly a quarter of the DR loss.
+
+# When to use which
+
+| Situation | Use | Evidence |
+|:-----------------------------|:---------------------|:---------------------------------------------|
+| Fixed forest (leaf size 5) | X-learner | DR 1.2–9.4 times worse, all 45 scenarios |
+| Tuned forest, $e = 2\%$ or $n = 500$ | X-learner | With an effect DR 6–31% worse in 12 of 14, tied in 2 |
+| Tuned forest, $n = 2000$, $e \ge 5\%$ | Either | With an effect ratios 0.94–1.08 |
+| Tuned forest, $n = 8000$, $e \ge 5\%$ | DR-learner | As good or better in all 12 scenarios (0.58–1.01) |
+| Penalised spline, $e \ge 10\%$ | DR-learner | At most 6% worse with an effect, 19–57% better without |
+| Penalised spline, $e < 10\%$ | X-learner | DR up to 41% worse |
+| Is there an effect at all? | DR or R loss, S vs. the rest | Regret 26–76% below always-X when there is none; $\Lambda$ cannot |
+| Which learner, from the data? | X if $e < 25\%$, else DR/R loss | At $e \le 5\%$: regret 0.051–0.123 vs 0.020–0.039 for always-X |
+
+: **Which learner to use.** The treated share, the sample size and the base learner are fixed before any outcome is seen, so the first six rows apply at the design stage. The shape of the effect is unknown; the last two rows say when held-out data can reveal it. Ratios are RMSE of DR over X. {#tbl-guide}
+
+With forests, the DR-learner's guarantee pays off only if its second stage may smooth far more than default settings permit. When it can, the DR-learner gains on the X-learner as the treated share and the sample size grow, because the outcome-model cost fades while the oracle already matches the X-learner. Its gains with an effect are small, at most 11%, while its losses at small treated shares or small samples are larger, up to 31%. In those settings the X-learner is therefore the safer default. Held-out data can show whether there is any effect at all, but with an effect and 10% or fewer treated they do not beat always using the X-learner (@tbl-guide).
+
+**Limitations.** This study has clear limits. It uses one data-generating process, the demonstration's, with a known and constant propensity score. None of the guarantees used here carries over to observational data, where $e(x)$ must be estimated and the DR-learner's bias is no longer zero. Only the leaf size was tuned, and the grid still bound with no effect at $n = 8{,}000$. Only two-fold cross-fitting was used, and selection was studied at one sample size and one split.
+
+**Future research.** These results point to three directions. First, the remaining gap at small treated shares comes from fitting outcome models on half of a small treated arm. More cross-fitting folds would give each outcome model more treated units, provided the second stage pools all folds' pseudo-outcomes (the code now fits it fold by fold). Since the oracle already beats the X-learner in 19 of 30 scenarios with an effect, this could reverse the ranking. Second, the smoothing the second stage needed grew with $n$ and as $e$ shrank (median leaf 100 at $e = 50\%$, 200 at $e = 2\%$), so how to regularise the pseudo-outcome regression deserves its own study. Third, selection failed at small treated shares because a 30% split holds few treated units; cross-validated losses, which score every unit once, are the natural next test.
+
+# References {.unnumbered}
+
+```{=typst}
+#set text(size: 9pt)
+#set par(spacing: 0.7em)
+```
+
+::: {#refs}
+:::
